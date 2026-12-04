@@ -434,6 +434,15 @@ html[lang="en"] .hero h1 { font-family: 'Newsreader', Georgia, 'Times New Roman'
 .blog-body blockquote { margin: 0 0 24px; padding: 18px 22px; border-left: 3px solid var(--green-dark); border-radius: 0 10px 10px 0; background: #f4f8f5; color: #22332a; font-size: 16px; line-height: 1.75; }
 .blog-body blockquote p { margin-bottom: 10px; }
 .blog-body blockquote p:last-child { margin-bottom: 0; }
+
+.blog-summary { margin: 0 0 32px; padding: 24px 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-soft); }
+.blog-summary-label { margin-bottom: 12px; }
+.blog-summary-body { color: #22332a; font-size: 16px; line-height: 1.8; }
+.blog-summary-body p { margin: 0 0 10px; color: #22332a; }
+.blog-summary-body p:last-child { margin-bottom: 0; }
+.blog-summary-body ul { margin: 0; padding-left: 20px; }
+.blog-summary-body li { margin-bottom: 8px; color: #22332a; }
+.blog-summary-body strong { color: var(--green-dark); }
 .blog-body hr { margin: 36px 0; border: 0; border-top: 1px solid var(--line); }
 
 /* Blog article: top bar, meta, byline + share */

@@ -9,6 +9,7 @@ import { BlogToc } from "./toc";
 import { BlogShare } from "./share";
 import { BlogSidebarCTA } from "./sidebar-cta";
 import { TrendChart } from "../chart";
+import { Summary } from "../summary";
 import { locales, localeHref, asLocale } from "../../../i18n";
 
 function getNodeText(node: React.ReactNode): string {
@@ -96,6 +97,7 @@ export default async function BlogPost({
       </h3>
     ),
     TrendChart: (props: React.ComponentProps<typeof TrendChart>) => <TrendChart {...props} locale={locale} />,
+    Summary,
   };
 
   const jsonLd = {
