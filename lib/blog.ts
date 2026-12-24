@@ -11,6 +11,7 @@ export type BlogFrontmatter = {
   date: string;
   summary: string;
   tag: string;
+  draft?: boolean;
 };
 
 export type BlogPost = BlogFrontmatter & { content: string };
@@ -84,7 +85,9 @@ export function getAllPosts(locale: Locale): BlogPost[] {
     return { ...(data as BlogFrontmatter), content };
   });
 
-  return posts.sort((a, b) => (a.date < b.date ? 1 : -1));
+  // Drafts stay previewable with `npm run dev` but never reach the built site.
+  const visible = posts.filter((post) => !post.draft || process.env.NODE_ENV === "development");
+  return visible.sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
 export function getPostBySlug(locale: Locale, slug: string): BlogPost | undefined {

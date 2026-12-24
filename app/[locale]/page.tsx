@@ -86,7 +86,7 @@ const copy = {
     readAria: (title: string) => `閱讀${title}`,
 
     blogKicker: "FROM THE BLOG",
-    blogTitle: "產業觀察、方法指南與案例拆解",
+    blogTitle: "產業觀察與案例拆解",
     blogIntro: "我們怎麼看待企業 AI 市場、平台選擇與實際踩過的坑，寫在部落格裡。",
 
     finalKicker: "START BUILDING",
@@ -176,7 +176,7 @@ const copy = {
     readAria: (title: string) => `Read ${title}`,
 
     blogKicker: "FROM THE BLOG",
-    blogTitle: "Industry Notes, Guides, and Case Breakdowns",
+    blogTitle: "Industry Notes and Case Breakdowns",
     blogIntro: "How we see the enterprise AI market, platform choices, and the pitfalls we've actually run into — written up on the blog.",
 
     finalKicker: "START BUILDING",
