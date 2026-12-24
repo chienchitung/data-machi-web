@@ -555,6 +555,11 @@ html[lang="en"] .hero h1 { font-family: 'Newsreader', Georgia, 'Times New Roman'
 .blog-body .stages li:nth-child(3) { padding-bottom: 82px; }
 .blog-body .stages strong { display: block; margin-bottom: 4px; font-size: 17px; }
 
+.blog-body .contrast ul { display: grid; grid-template-columns: 2fr 3fr; gap: 12px; margin: 8px 0 28px; padding: 0; list-style: none; }
+.blog-body .contrast li { margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: #fff; font-size: 15px; line-height: 1.8; }
+.blog-body .contrast li:last-child { border-color: var(--green); background: var(--surface-soft); }
+.blog-body .contrast strong { display: block; margin-bottom: 6px; font-size: 14px; }
+
 .blog-body .timeline ul { margin: 8px 0 32px 6px; padding: 0; border-left: 2px solid var(--line); list-style: none; }
 .blog-body .timeline li { position: relative; margin: 0; padding: 0 0 24px 26px; font-size: 16px; line-height: 1.75; }
 .blog-body .timeline li:last-child { padding-bottom: 0; }
@@ -570,7 +575,7 @@ html[lang="en"] .hero h1 { font-family: 'Newsreader', Georgia, 'Times New Roman'
   .decision-yes { padding-left: 26px; }
   .dot-grids { gap: 14px; }
   .dot-grids strong { font-size: 19px; }
-  .blog-body .stages ol { grid-template-columns: minmax(0, 1fr); }
+  .blog-body .stages ol, .blog-body .contrast ul { grid-template-columns: minmax(0, 1fr); }
   .blog-body .stages li:nth-child(n) { padding-bottom: 18px; }
 }
 

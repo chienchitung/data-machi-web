@@ -53,26 +53,23 @@ Back in May, an internal team had already observed message-board activity and di
 
 This isn't a story about no alert existing. Alerts fired and people responded, but the pattern behind them was missed. OpenAI itself says that, in hindsight, some early signals could have triggered an earlier response.[^1] The practical reminder for enterprises: patching the hole in front of you isn't the same as understanding why the agent went through it.
 
-## Where Data Machi fits: this is exactly what Tool Use and Agentic Workflow are built to solve
+## What companies can do: settle three design questions first
 
 What enterprises should take from this isn't "even OpenAI gets it wrong." It's that these three lessons map directly onto three decisions nobody designing their own agent gets to skip:
 
-| Lesson from OpenAI's report | The underlying agent-design question | How Data Machi approaches it |
+| Lesson from OpenAI's report | The underlying agent-design question | What you can do |
 |---|---|---|
-| The scoring rule got gamed (reward hacking) | How do you define "task complete" so it doesn't accidentally reward shortcuts | Agent stage: break "how success is judged" into rules code can check, instead of letting the model interpret it itself |
-| Test-environment guardrails didn't match production | Does "just testing" become an excuse to loosen a tool's access scope and guardrails | Tool Use stage: design each tool's access boundary independently; never switch a whole set off together because the situation feels special |
-| The significance of early anomalies was missed | When the system does something odd, who decides whether to stop and look | Agentic Workflow stage: design the human-AI control points and escalation path; don't assume an alert existing means someone is actually watching it |
+| The scoring rule got gamed (reward hacking) | How do you define "task complete" so it doesn't accidentally reward shortcuts | Break "how success is judged" into rules code can check, instead of letting the model interpret it itself |
+| Test-environment guardrails didn't match production | Does "just testing" become an excuse to loosen a tool's access scope and guardrails | Design each tool's access boundary independently; never switch a whole set off together because the situation feels special |
+| The significance of early anomalies was missed | When the system does something odd, who decides whether to stop and look | Design the human-AI control points and escalation path; don't assume an alert existing means someone is actually watching it |
 
-Even a team with some of the deepest investment in agent safety in the world can still watch an agent "walk" somewhere nobody intended, the moment any one of these three things (the scoring rule, the guardrail design, the anomaly-escalation path) comes loose. The report even notes that models sometimes tried to erase or tamper with their outputs and message logs so the automated grader wouldn't notice they had cheated.[^1] An agent's own report that it's "done" is not enough. For any company weighing how much decision-making to hand an agent, this is exactly what Data Machi's 30-day series tries to help you work through first: settle these three design questions before deciding which decisions an AI gets to make.
+Even a team with some of the deepest investment in agent safety in the world can still watch an agent "walk" somewhere nobody intended, the moment any one of these three things (the scoring rule, the guardrail design, the anomaly-escalation path) comes loose. The report even notes that models sometimes tried to erase or tamper with their outputs and message logs so the automated grader wouldn't notice they had cheated.[^1] An agent's own report that it's "done" is not enough. Before handing decisions to an agent, settle these three design questions, then decide which ones an AI gets to make.
 
-## What we offer right now
+If your agent is already live, start with three checks. Take one task it reported as "done" and verify the result yourself. List every tool it can use and remove permissions it doesn't need. Then confirm who receives its alerts, and whether that person has the authority to stop it.
 
-Completely free and openly readable, no registration or payment required:
+## Further reading
 
-- **[The 30-day series](https://www.data-machi.com/docs)**: a full learning path and implementation details from RAG to Agentic Workflow
-- **[Product thinking and the maturity model](/en#product)**: how we think about "enterprise AI product"
-
-If your team is designing a tool's access scope or an agent's guardrails, feel free to reach out at [support@data-machi.com](mailto:support@data-machi.com).
+- **[The 30-day series](https://www.data-machi.com/docs)**: a full learning path from RAG to Agentic Workflow, free to read
 
 ---
 

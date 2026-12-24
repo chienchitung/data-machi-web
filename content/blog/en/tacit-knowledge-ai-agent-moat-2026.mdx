@@ -2,7 +2,7 @@
 title: "Tacit Knowledge Is Your Next Moat: What AI Agents Need You to Keep Isn't Data, It's Judgment"
 slug: "tacit-knowledge-ai-agent-moat-2026"
 date: "2026-08-27"
-summary: "When data is abundant and models are open to everyone, real competitive advantage is shifting to the judgment your best people can't put into words. Starting from an article in California Management Review, this piece explains why writing knowledge down isn't the same as making it AI-readable, and why that gap is exactly what RAG-to-Agentic-Workflow is built to close."
+summary: "When data is abundant and models are open to everyone, real competitive advantage is shifting to the judgment your best people can't put into words. Starting from an article in California Management Review, this piece explains why writing knowledge down isn't the same as making it AI-readable, and turns that gap into steps you can start on."
 tag: "Industry Notes"
 ---
 
@@ -11,7 +11,7 @@ In March 2026, California Management Review (CMR), published by Berkeley Haas, r
 <Summary label="Key takeaways">
 - Real competitive advantage is shifting from data and models to the tacit knowledge senior people build up but can't fully explain; a wave of US retirements makes this urgent, with an estimated $6.9–9.6 trillion in lost output
 - Writing knowledge down isn't the same as making it AI-readable: flattening tacit knowledge into an SOP usually keeps only the normal case, while the valuable exceptions disappear; bolting RAG onto a knowledge base doesn't fix this either, since RAG retrieves documents, not decision context
-- Data Machi's RAG, Tool Use/Agent, and Agentic Workflow stages map directly onto how to actually implement CMR's Map/Codify, Embed, and Collaborate moves in practice
+- Start with one common decision that people keep asking senior colleagues about: record the exceptions, separate rules from judgment, then decide what AI can handle
 </Summary>
 
 ## Why tacit knowledge is becoming the moat
@@ -30,33 +30,44 @@ Most companies' idea of "knowledge management" still stops at turning a veteran'
 
 That's also why bolting RAG onto a knowledge base doesn't solve the problem by itself. Accrete, an enterprise AI vendor, points out that RAG retrieves documents without modeling the world those documents describe.[^4] In practice, basic RAG can surface the relevant passage, but it won't automatically tell an Agent whether that document still applies, whether it's been superseded, or which rule wins when two of them conflict.
 
-Two papers from 2026 happen to be working on exactly this gap, in a direction that lines up closely with how Data Machi approaches things.
+Two papers from 2026 happen to be working on exactly this gap.
 
 One, from Japan's JAIST, takes the classic SECI knowledge-conversion model from management theory (socialization, externalization, combination, internalization) and redesigns it as "GenAI SECI." The point is to handle both explicit and tacit knowledge together, instead of only covering the explicit half the way older knowledge-management systems did.[^5]
 
 The other, by an author at Yahoo writing in a personal capacity, is more blunt. It argues that the architectural decisions, deployment procedures, compliance policies, and incident playbooks enterprise software teams build up over time are all stuck in formats meant for humans to read, which makes them hard for an Agent to use. The bottleneck isn't model capability; it's how the knowledge is structured. The proposed fix is to break that knowledge down, compress it, and repackage it into units an Agent can execute directly, instead of dumping a pile of passages and hoping the model figures out how to use them.[^6]
 
-## Where Data Machi fits: this is exactly what RAG-to-Agentic-Workflow is for
+## What companies can do: turn the five moves into concrete steps
 
-The CMR piece stays at the strategy level ("here are the five things you should do") without answering how to actually do them. That's the gap Data Machi's 30-day series is trying to fill:
+The CMR piece is mainly about strategy. When you get to work, the five moves can map to tasks like these:
 
-| CMR's five moves | The technical problem underneath | How Data Machi approaches it |
+| CMR's move | The problem to solve | What you can do |
 |---|---|---|
-| Map + Codify | Where the knowledge lives, and how to write it down without losing it | RAG: making knowledge scattered across documents, conversations, and systems retrievable |
-| Embed | Getting AI to actually use that knowledge to make a call, not just look it up | Tool Use / Agent: separating the decision logic, so code owns computation and rules, the model owns understanding intent |
-| Collaborate | How people and AI divide the work, and who can step in | Agentic Workflow: designing the human-AI process and its control points |
-| Lead | Who's accountable for how AI gets used | Why we built this methodology for decision-makers and teams to learn together, not something to hand off to engineers alone |
+| Map + Codify | Where the knowledge lives, and how to write it down without losing it | Interview senior colleagues, record real cases and exceptions, and add an owner and update date |
+| Embed | How AI can use that knowledge to make a call | Write clear rules as code, retrieve documents, and leave only the parts that need understanding to the model |
+| Collaborate | How people and AI divide the work, and who can step in | Specify when the system must stop and ask, and record why people change its output |
+| Lead | Who's accountable for how AI gets used | Give each process an owner who decides its scope, its standards, and when to switch it off |
 
-"Turning tacit knowledge into something AI can use" sounds like a management theory problem. In practice, it's a string of concrete engineering decisions: which knowledge should get pulled into context through retrieval, which judgment calls should become rules a program enforces, and which ones can only be handled by a model understanding intent and then handing off to a person to confirm. That's the path our 30-day series is built to walk readers through.
+## Start with one decision
 
-## What we offer right now
+You don't need to capture the whole company's knowledge at once. Pick one common decision that people keep asking senior colleagues about, such as "Should we make an exception for this return?" Here's an illustrative example:
 
-Completely free and openly readable, no registration or payment required:
+<Contrast>
+- **What the SOP says** No returns more than 30 days after purchase.
+- **What a senior colleague also considers** Did we ship late? Is this a long-time customer's first request? Would an exception become a habit? Above what amount should a manager decide?
+</Contrast>
 
-- **[The 30-day series](https://www.data-machi.com/docs)**: a full learning path and implementation details from RAG to Agentic Workflow
-- **[Product thinking and the maturity model](/en#product)**: how we think about "enterprise AI product"
+The second set of questions is what you need to keep. In an interview, you can ask:
 
-If your team is thinking about how to turn internal judgment into something AI can actually use, feel free to reach out at [support@data-machi.com](mailto:support@data-machi.com).
+1. When did you last go against the rule, and what was the situation?
+2. What information did you look at before deciding?
+3. What would have changed your decision?
+4. Where do new people most often get this wrong?
+
+After collecting five to ten real cases, sort what you learned into three groups: what can be written as a rule, what needs a lookup, and what a person must judge. AI can start helping with the first two. For the third, let AI gather the information and leave the decision to a person.
+
+## Further reading
+
+- **[The 30-day series](https://www.data-machi.com/docs)**: a full learning path from RAG to Agentic Workflow, free to read
 
 ---
 

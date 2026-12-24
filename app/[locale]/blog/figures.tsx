@@ -114,3 +114,7 @@ export function Stages({ children }: { children: ReactNode }) {
 export function Timeline({ children }: { children: ReactNode }) {
   return <div className="timeline">{children}</div>;
 }
+
+export function Contrast({ children }: { children: ReactNode }) {
+  return <div className="contrast">{children}</div>;
+}

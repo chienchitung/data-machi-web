@@ -1,17 +1,17 @@
 ---
-title: "Why Most Enterprise AI Agent Projects Stall, and What Data Machi Fills In"
+title: "Why Enterprise AI Agent Projects Stall, and Five Things to Settle Before Choosing a Platform"
 slug: "enterprise-ai-agent-landscape-2026"
 date: "2026-08-20"
-summary: "The enterprise AI Agent market is growing fast, but most projects stall on a \"judgment gap,\" not a tooling gap. This piece rounds up the latest research and explains where Data Machi fits."
+summary: "The enterprise AI Agent market is growing fast, but projects often stall for reasons other than tooling. This piece rounds up the research, compares four kinds of platforms, and lists five questions to answer before choosing one."
 tag: "Industry Notes"
 ---
 
-The enterprise AI Agent market is growing fast, but in our view, most projects don't fail because the model isn't smart enough or there aren't enough platforms to choose from. They fail because **teams lack a shared mental model for how an Agent should be designed and trusted**. Existing platforms (LangChain, Dify, Copilot Studio, Salesforce Agentforce, iKala Nexus, and others) solve "how do you build and run an Agent." Data Machi is trying to fill in the step before that: helping teams build the judgment to answer "why do Agents fail, which decisions should an AI make, and which shouldn't it." We're not a competing product right now. We're a 30-day, systematic learning path.
+The enterprise AI Agent market is growing fast, but in our view, most projects don't fail because the model isn't smart enough or there aren't enough platforms to choose from. They fail because **teams lack a shared mental model for how an Agent should be designed and trusted**. Existing platforms (LangChain, Dify, Copilot Studio, Salesforce Agentforce, iKala Nexus, and others) solve "how do you build and run an Agent." An earlier question needs answering first: how might this Agent fail, and which decisions should an AI make or not make?
 
 <Summary label="Key takeaways">
 - The AI Agent market is growing fast (a projected 49.6% CAGR for 2026–2033), but Gartner predicts over 40% of agentic AI projects will be canceled by the end of 2027 due to escalating costs, unclear business value, or inadequate risk controls
 - Reliability compounds step by step: a 95%-reliable single step drops to roughly 60% success after chaining 10 steps; one analysis of 10,000+ failure events also found hallucination behind less than 10%, while execution and action failures keep rising
-- Existing platforms (dev frameworks, low-code tools, big-tech ecosystems, Taiwan-local brands) all solve "how to build and run an Agent." Data Machi is trying to fill in the judgment for "which decisions an AI should and shouldn't make," which we think is what determines success
+- Existing platforms (dev frameworks, low-code tools, big-tech ecosystems, Taiwan-local brands) all solve "how to build and run an Agent." Which decisions an AI should and shouldn't make is still something the company has to work out for itself
 </Summary>
 
 ## A fast-growing market with a high risk of cancellation
@@ -62,20 +62,23 @@ The local field looks crowded, but pull it apart and the entry points differ mor
 
 What these five have in common is that **they're all moving toward "an AI asset the enterprise owns and can govern itself."** The difference is in what they solve for first: data security and governance (MaiAgent and EgentWrX's certifications and audit trails), a specific industry scenario (91APP), or the talent gap during rollout (AltaBots' hands-on consulting). That reinforces the earlier point: **platforms are no longer competing on whether a feature exists, but on whether the enterprise trusts this Agent enough to put it into production.**
 
-## Where Data Machi fits in
+## Five questions to answer before choosing a platform
 
-Data Machi isn't an Agent development platform right now, and we haven't shipped any product or paid service. We're a free, 30-day, systematic learning series covering RAG, Tool Use, Agent, and Agentic Workflow. The goal is to make "why enterprise AI stalls" genuinely clear, rather than rushing out a flashy demo.
+You can swap one platform's features for another's. No platform can answer these for you:
 
-We believe reliable enterprise AI needs to handle knowledge, computation, tools, decisions, and control together, not just a bigger model. That's also why we treat "separating out the decision logic" (letting code own computation and rules, letting the model own understanding intent) as our core methodology rather than a product pitch. Whether you end up building on LangChain yourself, prototyping fast with Dify, or bringing in a service provider like iKala, this judgment still applies.
+1. **Which piece of work are you improving?** Be able to say who does it, how often, and how long it takes now.
+2. **Where is the data, and who can see it?** List the source systems, owners, and permissions, then check whether the platform can connect.
+3. **Which steps belong to code, and which to the model?** Calculations and rules suit code. Leave understanding questions and organizing text to the model.
+4. **What happens when it's wrong?** Can it be undone, how soon would someone notice, and which actions need a person's approval?
+5. **What counts as success?** Set the pass mark before you start the pilot.
 
-## What we offer right now
+If you can't answer most of these, there's no rush to compare platforms. Take one real task and write down the answers with the people who do it. That usually helps more than another product demo.
 
-Completely free and openly readable, no registration or payment required:
+Once the answers are clear, the choice gets simpler. If you need full control, look at development frameworks. To prototype fast, look at low-code tools. If your data already lives in one ecosystem, start with that vendor. If you're short on people or need on-premises deployment, look for a local provider that offers hands-on support.
 
-- **[The 30-day series](https://www.data-machi.com/docs)**: a full learning path and implementation details from RAG to Agentic Workflow
-- **[Product thinking and the maturity model](/en#product)**: how we think about "enterprise AI product"
+## Further reading
 
-If your team is evaluating whether to adopt an AI Agent, or is already stuck at some stage, feel free to reach out at [support@data-machi.com](mailto:support@data-machi.com). We're happy to share our take based on your situation.
+- **[The 30-day series](https://www.data-machi.com/docs)**: a full learning path from RAG to Agentic Workflow, free to read
 
 ---
 
