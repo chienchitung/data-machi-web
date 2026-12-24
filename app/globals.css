@@ -17,7 +17,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 100px; }
 body {
   margin: 0;
   overflow-x: hidden;
@@ -443,6 +443,15 @@ html[lang="en"] .hero h1 { font-family: 'Newsreader', Georgia, 'Times New Roman'
 .blog-summary-body ul { margin: 0; padding-left: 20px; }
 .blog-summary-body li { margin-bottom: 8px; color: #22332a; }
 .blog-summary-body strong { color: var(--green-dark); }
+.blog-body sup { font-size: 11px; line-height: 0; }
+.blog-body sup a { padding: 0 2px; text-decoration: none; }
+.blog-body [id*="fnref-"], .blog-body [id*="fn-"] { scroll-margin-top: 100px; }
+.blog-body .footnotes ol { margin: 0; padding-left: 22px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.blog-body .footnotes li { margin-bottom: 8px; overflow-wrap: anywhere; }
+.blog-body .footnotes li p { margin: 0; }
+.blog-body .footnotes a { font-weight: 500; text-decoration-thickness: 1px; }
+/* iOS renders the return arrow as an emoji, once per citation. */
+.blog-body .data-footnote-backref { display: none; }
 .blog-body hr { margin: 36px 0; border: 0; border-top: 1px solid var(--line); }
 
 /* Blog article: top bar, meta, byline + share */
@@ -476,6 +485,8 @@ html[lang="en"] .hero h1 { font-family: 'Newsreader', Georgia, 'Times New Roman'
 .blog-body th:first-child, .blog-body td:first-child { min-width: 110px; }
 .blog-body th { color: #fff; font-weight: 700; background: var(--green-dark); white-space: nowrap; border-bottom: none; }
 .blog-body td { color: var(--muted); }
+.blog-body table:not(:has(th:nth-child(3))) { min-width: 100%; }
+@media (max-width: 680px) { .blog-body table:not(:has(th:nth-child(3))) :is(th, td):first-child { min-width: 0; padding-right: 0; white-space: nowrap; } }
 .blog-body tr:last-child td { border-bottom: 0; }
 
 /* Blog article: inline data charts */
