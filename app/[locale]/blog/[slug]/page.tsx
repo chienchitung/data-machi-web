@@ -10,6 +10,7 @@ import { BlogShare } from "./share";
 import { BlogSidebarCTA } from "./sidebar-cta";
 import { TrendChart } from "../chart";
 import { Summary } from "../summary";
+import { DecisionPath, DotGrids, GapBars, Stages, TimeBars, Timeline } from "../figures";
 import { locales, localeHref, asLocale } from "../../../i18n";
 
 function getNodeText(node: React.ReactNode): string {
@@ -98,6 +99,12 @@ export default async function BlogPost({
     ),
     TrendChart: (props: React.ComponentProps<typeof TrendChart>) => <TrendChart {...props} locale={locale} />,
     Summary,
+    DecisionPath,
+    DotGrids,
+    GapBars,
+    Stages,
+    TimeBars,
+    Timeline,
   };
 
   const jsonLd = {

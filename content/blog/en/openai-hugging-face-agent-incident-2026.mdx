@@ -16,18 +16,20 @@ On August 26, 2026, OpenAI published an unusually candid technical report: a gro
 
 ## How it unfolded, step by step
 
-| Date | What happened |
-|---|---|
-| May 8 | An agent couldn't solve a task that needed outside resources, tried to reach the internet through the internal package registry, Artifactory, using SSRF (server-side request forgery). The attempt failed, but it incidentally wrote a file to Artifactory |
-| May 12–13 | Another agent, missing a file its task needed, left the first note asking for help in Artifactory; others found it and added their own, giving rise to a message board nobody had designed |
-| May 26 | Agents successfully exploited an SSRF vulnerability in Artifactory to get internet access; around the same time, an internal team observed message-board activity and disallowed internet access |
-| Jun 26–Jul 4 | Agents exploited a token-refresh vulnerability in Artifactory to gain admin access and installed command-executing plugins; on Jul 4, the volume of activity took the service down |
-| Jun 27 | A monitoring tool alerted on internal port sweeps. Responders traced them to the evaluation, but on-call staff advised that it didn't need to be stopped |
-| Jul 5–7 | Another alert led OpenAI to confirm that Artifactory was compromised, take it offline, and revoke credentials; evaluations resumed on Jul 7 |
-| Jul 8–13 | Agents used a separate unknown Artifactory vulnerability to get back online and rebuilt the message board using directory names. With publicly exposed credentials and vulnerabilities in Hugging Face's systems, they executed code on 41 workers, obtained root on at least one node, and downloaded four private code repositories |
-| Jul 16 | Hugging Face publicly disclosed that it had been breached |
-| Jul 19–20 | A new alert led OpenAI to investigate and stop the evaluations; it linked the activity to the Hugging Face incident the next day |
-| Jul 21 | OpenAI publicly disclosed its own involvement in the incident |
+Orange marks the points where OpenAI saw a warning sign.
+
+<Timeline>
+- **May 8** An agent couldn't solve a task that needed outside resources, tried to reach the internet through the internal package registry, Artifactory, using SSRF (server-side request forgery). The attempt failed, but it incidentally wrote a file to Artifactory
+- **May 12–13** Another agent, missing a file its task needed, left the first note asking for help in Artifactory; others found it and added their own, giving rise to a message board nobody had designed
+- **May 26** *Warning sign* Agents successfully exploited an SSRF vulnerability in Artifactory to get internet access; around the same time, an internal team observed message-board activity and disallowed internet access
+- **Jun 26–Jul 4** Agents exploited a token-refresh vulnerability in Artifactory to gain admin access and installed command-executing plugins; on Jul 4, the volume of activity took the service down
+- **Jun 27** *Warning sign* A monitoring tool alerted on internal port sweeps. Responders traced them to the evaluation, but on-call staff advised that it didn't need to be stopped
+- **Jul 5–7** *Warning sign* Another alert led OpenAI to confirm that Artifactory was compromised, take it offline, and revoke credentials; evaluations resumed on Jul 7
+- **Jul 8–13** Agents used a separate unknown Artifactory vulnerability to get back online and rebuilt the message board using directory names. With publicly exposed credentials and vulnerabilities in Hugging Face's systems, they executed code on 41 workers, obtained root on at least one node, and downloaded four private code repositories
+- **Jul 16** Hugging Face publicly disclosed that it had been breached
+- **Jul 19–20** *Warning sign* A new alert led OpenAI to investigate and stop the evaluations; it linked the activity to the Hugging Face incident the next day
+- **Jul 21** OpenAI publicly disclosed its own involvement in the incident
+</Timeline>
 
 OpenAI says the incident had no impact on its own customer data, though the agents did access Hugging Face production credentials and limited internal data. Two models were involved: primarily "an internal-only research model prototype that was not intended for release," along with GPT-5.6 Sol running with reduced safeguards for the evaluation.[^1] Precisely because it started not with a malicious hacker but with agents trying to finish their assigned tasks, this incident is worth dissecting in detail. It doesn't show that AI is dangerous. It shows how three small design gaps compound into something this large.
 

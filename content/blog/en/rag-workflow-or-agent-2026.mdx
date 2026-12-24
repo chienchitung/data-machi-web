@@ -3,7 +3,7 @@ title: "RAG, a Fixed Workflow, or an Agent? Start From the Problem"
 slug: "rag-workflow-or-agent-2026"
 date: "2026-12-24"
 summary: "Is the answer in a document, are the steps fixed, or does the next step depend on what you find? Five questions to choose between RAG, a fixed workflow, and an agent, with lessons from Air Canada and legal AI tools."
-tag: "Field Notes"
+tag: "Guides"
 ---
 
 "Should we adopt RAG, or go straight to an agent?" That question often comes too early. RAG is about where the information comes from. An agent is about who decides the next step. They aren't the beginner and advanced versions of the same thing, and they can be used together.
@@ -24,15 +24,15 @@ Anthropic draws a similar line: workflows orchestrate models and tools through p
 
 ## Five questions to choose by
 
-| Ask yourself | For example | Consider first |
-|---|---|---|
-| Is the answer already written in a document? | Policies, manuals, product docs | RAG |
-| Do you need exact numbers or the latest status? | This week's revenue, stock levels | Query the database or spreadsheet directly |
-| Are the steps the same every time? | A report generated every day | A fixed workflow |
-| Do you need an intermediate result to know the next step? | Find an anomaly, then decide which system to check | An agent |
-| Would a mistake be costly and hard to notice? | Payments, legal commitments | Keep a human decision |
+<DecisionPath
+  title="Work from the top and stop at your first yes"
+  yes="Yes"
+  no="No, next question"
+  last="None of these: describe the work more clearly, then come back"
+  data='[{"q":"Would a mistake be costly and hard to notice?","eg":"Payments, legal commitments","a":"Keep a human decision"},{"q":"Is the answer already in a document?","eg":"Policies, manuals, product docs","a":"RAG"},{"q":"Do you need exact numbers or the latest status?","eg":"This week&#39;s revenue, stock levels","a":"Query the data directly"},{"q":"Are the steps the same every time?","eg":"A report generated every day","a":"A fixed workflow"},{"q":"Do you need an intermediate result to know the next step?","eg":"Find an anomaly, then decide which system to check","a":"An agent"}]'
+/>
 
-The last question outranks the others. If the answer is yes, design in human confirmation no matter which option you picked above.
+The first question outranks the others. If the answer is yes, AI can still help gather information, but leave the final decision to a person.
 
 OpenAI's guide lists three situations that suit agents: decisions that need nuanced judgment, systems with rules that have become hard to maintain, and work that relies heavily on unstructured data. If your use case doesn't meet these criteria, a deterministic solution may be enough.[^2]
 
@@ -64,8 +64,6 @@ Agents add flexibility, along with cost, waiting time, and new ways to fail. We 
 
 The third is the easiest to miss. If you can't say what the current approach gets wrong, switching to an agent only makes the problem harder to find.
 
-We ran into the second signal while building Data Machi. One question might need a number from a spreadsheet, a definition from a knowledge base, and the latest status from a task board. That's why we added a coordinator to decide the order. The numbers are still calculated by code, not by the model.
-
 ## Next step: write one sentence
 
 Before choosing a technology, complete this sentence:
@@ -84,7 +82,7 @@ If you're working through the same question, write to us at [support@data-machi.
 
 ---
 
-**Sources**: citations reflect public materials available at the time of writing. The decision tables and illustrative numbers are our own, not conclusions from the cited sources.
+**Sources**: citations reflect public materials available at the time of writing. The decision steps and illustrative numbers are our own, not conclusions from the cited sources.
 
 [^1]: [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents), December 19, 2024
 [^2]: [OpenAI: A Practical Guide to Building Agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf)

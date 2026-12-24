@@ -3,7 +3,7 @@ title: "Choosing Metrics for Enterprise AI: From Answer Quality to Work Results"
 slug: "ai-evaluation-metrics-2026"
 date: "2026-12-24"
 summary: "High accuracy doesn't mean the work got better. We split enterprise AI evaluation into three layers: did it find the right thing, did it do the right thing, and was it worth it. Klarna shows what efficiency numbers can miss."
-tag: "Field Notes"
+tag: "Guides"
 ---
 
 "90% accuracy" sounds good. It doesn't tell you what went wrong in the other 10%, whether anyone noticed, or how long it took to fix. The usual problem with evaluating enterprise AI isn't a lack of numbers. It's looking only at the number that's easiest to get.
@@ -52,10 +52,9 @@ There's one exception to judging by results: always check the process for permis
 
 Ask an agent the same question twice and it may take different paths. If it succeeds 75% of the time, the chance of three successes in a row is only about 42%.[^2]
 
-<TrendChart
-  title="Chance of succeeding every time, at 75% per run"
-  unit="%"
-  data='[{"label":"1 run","value":75.0},{"label":"2 runs","value":56.3},{"label":"3 runs","value":42.2},{"label":"4 runs","value":31.6},{"label":"5 runs","value":23.7},{"label":"6 runs","value":17.8},{"label":"7 runs","value":13.3},{"label":"8 runs","value":10.0}]'
+<DotGrids
+  title="At 75% per run, how many of 100 tasks succeed every time?"
+  data='[{"label":"1 run","value":75,"text":"75"},{"label":"3 runs in a row","value":42,"text":"about 42"},{"label":"8 runs in a row","value":10,"text":"about 10"}]'
   caption="Method: 0.75 raised to the number of runs, assuming each run is independent. This is an illustration, not a test result."
 />
 
@@ -67,13 +66,12 @@ Once the first two layers pass, answer the question managers care about most: di
 
 When you calculate time saved, checking and rework are the easiest things to leave out. These numbers are illustrative:
 
-| Item | Time per case |
-|---|---|
-| Original manual work | 20 minutes |
-| AI output | 2 minutes |
-| Human review | 6 minutes |
-| Rework (15% of cases redone at 20 minutes) | 3 minutes on average |
-| **AI process total** | **11 minutes** |
+<TimeBars
+  title="How long does one case take?"
+  unit="min"
+  data='[{"label":"Original manual work","parts":[{"name":"Manual","value":20}]},{"label":"AI process","parts":[{"name":"AI output","value":2},{"name":"Human review","value":6},{"name":"Average rework","value":3}]}]'
+  caption="Illustrative numbers. Assumes 15% of cases are redone at 20 minutes, adding 3 minutes per case on average."
+/>
 
 It looks like 20 minutes became 2. It really became 11. That still helps, but it's a very different conclusion from "10 times faster."
 
@@ -111,7 +109,7 @@ If you're working through the same question, write to us at [support@data-machi.
 
 ---
 
-**Sources**: citations reflect public materials available at the time of writing. The decision tables and illustrative numbers are our own, not conclusions from the cited sources.
+**Sources**: citations reflect public materials available at the time of writing. The decision steps and illustrative numbers are our own, not conclusions from the cited sources.
 
 [^1]: [Es et al.: Ragas: Automated Evaluation of Retrieval Augmented Generation](https://arxiv.org/pdf/2309.15217), 2023
 [^2]: [Anthropic: Demystifying Evals for AI Agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), January 9, 2026

@@ -3,7 +3,7 @@ title: "How Do You Prove AI Actually Works? A Test Small Teams Can Run"
 slug: "prove-ai-results-2026"
 date: "2026-12-24"
 summary: "Feeling faster isn't the same as being faster. Drawing on METR's randomized trial and a field study of support agents, here are six steps a small team can use to test whether AI works, plus a log you can copy."
-tag: "Field Notes"
+tag: "Guides"
 ---
 
 Ask colleagues whether AI has made them faster and most will say yes. The trouble is that people can misjudge this. Proving that AI works doesn't take more praise. It takes a fair comparison.
@@ -17,6 +17,14 @@ Ask colleagues whether AI has made them faster and most will say yes. The troubl
 ## Why not just ask whether people are faster?
 
 In 2025, the research organization METR had 16 experienced open-source developers complete 246 tasks, randomly deciding whether each one could use AI. Beforehand, the developers expected AI to cut their time by 24%. Afterward, they still believed it had cut it by 20%. The recordings showed that tasks with AI took 19% longer.[^1]
+
+<GapBars
+  title="What developers believed, and what the clock recorded"
+  left="Less time"
+  right="More time"
+  data='[{"label":"Expected beforehand","value":-24,"text":"24% less"},{"label":"Believed afterward","value":-20,"text":"20% less"},{"label":"Actually recorded","value":19,"text":"19% more"}]'
+  caption="Effect of using AI on completion time. Source: METR, 2025, 16 developers and 246 tasks. The confidence interval for the recorded result is 2% to 39% more time."
+/>
 
 This is often quoted as "AI makes people slower," which isn't accurate. In a February 2026 update, METR said developers are likely sped up more now than in early 2025. It couldn't reliably estimate by how much, because its follow-up data had severe selection effects. Some developers, for example, didn't want to work without AI.[^2]
 
@@ -73,9 +81,11 @@ Not yet. With 20 out of 20 correct, at 95% confidence the true error rate could 
 
 Small tests are good at exposing obvious problems. They can't show that rare, serious errors don't exist. So after passing, roll out in stages:
 
-1. **Shadow**: the AI produces results that don't affect real work, for comparison only
-2. **Human confirmation**: the AI drafts, and a person approves before anything goes out
-3. **Limited automation**: open up only low-risk, reversible work, with regular spot checks
+<Stages>
+1. **Shadow** The AI produces results that don't affect real work, for comparison only
+2. **Human confirmation** The AI drafts, and a person approves before anything goes out
+3. **Limited automation** Open up only low-risk, reversible work, with regular spot checks
+</Stages>
 
 ## A log you can copy
 
@@ -93,8 +103,6 @@ You can write the conclusion in one sentence: "For ____ work, after using ____, 
 
 That last blank matters most. Results are easier to trust when you say what you still don't know.
 
-We'll use this method to test Data Machi itself and publish the questions, results, and failures. This article has no test numbers of our own yet, because we haven't finished that test.
-
 ## Further reading
 
 - **[The 30-day series](https://www.data-machi.com/docs)**: a full learning path from RAG to Agentic Workflow, free to read
@@ -105,7 +113,7 @@ If you're working through the same question, write to us at [support@data-machi.
 
 ---
 
-**Sources**: citations reflect public materials available at the time of writing. The decision tables and illustrative numbers are our own, not conclusions from the cited sources.
+**Sources**: citations reflect public materials available at the time of writing. The decision steps and illustrative numbers are our own, not conclusions from the cited sources.
 
 [^1]: [METR: Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), July 10, 2025
 [^2]: [METR: February 2026 update](https://metr.org/blog/2026-02-24-uplift-update/), February 24, 2026
