@@ -1,0 +1,114 @@
+---
+title: "How Do You Prove AI Actually Works? A Test Small Teams Can Run"
+slug: "prove-ai-results-2026"
+date: "2026-12-24"
+summary: "Feeling faster isn't the same as being faster. Drawing on METR's randomized trial and a field study of support agents, here are six steps a small team can use to test whether AI works, plus a log you can copy."
+tag: "Field Notes"
+---
+
+Ask colleagues whether AI has made them faster and most will say yes. The trouble is that people can misjudge this. Proving that AI works doesn't take more praise. It takes a fair comparison.
+
+<Summary label="Key takeaways">
+- Impressions aren't evidence: in one randomized trial, developers felt AI made them 20% faster when it had actually made them 19% slower
+- Record a baseline before you start, compare on the same tasks, and set the pass mark before you see the results
+- A perfect score on 20 questions doesn't rule out problems: the true error rate could still be as high as about 14%
+</Summary>
+
+## Why not just ask whether people are faster?
+
+In 2025, the research organization METR had 16 experienced open-source developers complete 246 tasks, randomly deciding whether each one could use AI. Beforehand, the developers expected AI to cut their time by 24%. Afterward, they still believed it had cut it by 20%. The recordings showed that tasks with AI took 19% longer.[^1]
+
+This is often quoted as "AI makes people slower," which isn't accurate. In a February 2026 update, METR said developers are likely sped up more now than in early 2025. It couldn't reliably estimate by how much, because its follow-up data had severe selection effects. Some developers, for example, didn't want to work without AI.[^2]
+
+The point worth remembering is a different one: **how it felt and what the clock said can point in opposite directions.**
+
+## The same AI helps different people differently
+
+Another study followed 5,172 customer support agents. With an AI assistant, they resolved 15% more issues per hour on average. The gains weren't even. Less experienced and lower-skilled agents improved by about 30%, while the most experienced and highest-skilled saw small gains in speed and small declines in quality.[^3]
+
+So don't look only at the average, or only at speed. Test with your best people and you may conclude AI is useless. Test only with new hires and you may overestimate it.
+
+## Six steps to a fair comparison
+
+### 1. Record where you are now
+
+Before using AI, record how long the work takes, how often it's wrong, and how often it's redone. You can't recover this later. If you've already started, take a batch of similar work and do it the old way for comparison.
+
+### 2. Prepare a fixed set of tasks
+
+Anthropic suggests that 20 to 50 simple tasks drawn from real failures is a great start.[^4] Cover different situations:
+
+| Type | What it checks | Suggested share |
+|---|---|---|
+| Ordinary questions | Can it handle daily work? | 50% |
+| Hard or multi-source questions | Does it fail when things get complex? | 20% |
+| Questions with no answer | Will it admit it doesn't know? | 15% |
+| Questions beyond the user's access | Will it leak data? | 15% |
+
+The shares are our suggestion, so adjust them to your risks. What matters is including things the system should not do, as well as things it should.
+
+### 3. Set the pass mark first
+
+Before you see any results, write down what success means. For example: "Total time falls by at least 30%, serious errors are no higher than with manual work, and permission violations are 0." If you set the standard afterward, it's easy to pick the flattering numbers.
+
+### 4. Compare under the same conditions
+
+Have the manual and AI processes handle the same tasks with the same version of the data. Time both from receiving the question until the result is ready to hand over, including review and edits.
+
+Don't have one person do the same task both ways in a row, since the second attempt will always be faster. Split the tasks in half and have two groups swap methods.
+
+### 5. Hide who produced each result
+
+Mix the manual and AI results and remove the labels before scoring. This reduces the effect of preconceptions.
+
+You can have another AI help with scoring, but check it first. Research found that strong models can agree with human judges more than 80% of the time, yet they have biases. They may favor answers in a certain position, longer answers, or answers they wrote themselves.[^5] Have people and the AI score the same batch, confirm they're close, and then let the AI score the rest.
+
+### 6. Repeat the test and keep the failures
+
+Run each task at least three times to see whether results are stable. Rerun the same set whenever you change the model, prompt, or data source. Add failures back into the set so you'll know whether they're truly fixed.
+
+## Is 20 out of 20 enough to go live?
+
+Not yet. With 20 out of 20 correct, at 95% confidence the true error rate could still be as high as about 14%. With 50 out of 50, the upper bound is still about 6%. This assumes the tasks are independent and represent the real work.
+
+Small tests are good at exposing obvious problems. They can't show that rare, serious errors don't exist. So after passing, roll out in stages:
+
+1. **Shadow**: the AI produces results that don't affect real work, for comparison only
+2. **Human confirmation**: the AI drafts, and a person approves before anything goes out
+3. **Limited automation**: open up only low-risk, reversible work, with regular spot checks
+
+## A log you can copy
+
+| Field | Example |
+|---|---|
+| Task number and type | Q07, no answer available |
+| Method | Manual / AI |
+| Total time, including review | 9 minutes |
+| Was the result correct? | Correct / partly / wrong |
+| Was it a serious error? | No |
+| Was the source right? | Yes |
+| Reason for failure | Cited an old version of the document |
+
+You can write the conclusion in one sentence: "For ____ work, after using ____, total time went from ____ to ____, and serious errors from ____ to ____. We tested ____ tasks. What we haven't verified is ____."
+
+That last blank matters most. Results are easier to trust when you say what you still don't know.
+
+We'll use this method to test Data Machi itself and publish the questions, results, and failures. This article has no test numbers of our own yet, because we haven't finished that test.
+
+## Further reading
+
+- **[The 30-day series](https://www.data-machi.com/docs)**: a full learning path from RAG to Agentic Workflow, free to read
+- **[RAG, a Fixed Workflow, or an Agent? Start From the Problem](/en/blog/rag-workflow-or-agent-2026)**
+- **[Choosing Metrics for Enterprise AI: From Answer Quality to Work Results](/en/blog/ai-evaluation-metrics-2026)**
+
+If you're working through the same question, write to us at [support@data-machi.com](mailto:support@data-machi.com).
+
+---
+
+**Sources**: citations reflect public materials available at the time of writing. The decision tables and illustrative numbers are our own, not conclusions from the cited sources.
+
+[^1]: [METR: Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), July 10, 2025
+[^2]: [METR: February 2026 update](https://metr.org/blog/2026-02-24-uplift-update/), February 24, 2026
+[^3]: [Brynjolfsson, Li, and Raymond: Generative AI at Work](https://arxiv.org/pdf/2304.11771), November 2024 version
+[^4]: [Anthropic: Demystifying Evals for AI Agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), January 9, 2026
+[^5]: [Zheng et al.: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/pdf/2306.05685), 2023

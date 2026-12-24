@@ -1,0 +1,121 @@
+---
+title: "Choosing Metrics for Enterprise AI: From Answer Quality to Work Results"
+slug: "ai-evaluation-metrics-2026"
+date: "2026-12-24"
+summary: "High accuracy doesn't mean the work got better. We split enterprise AI evaluation into three layers: did it find the right thing, did it do the right thing, and was it worth it. Klarna shows what efficiency numbers can miss."
+tag: "Field Notes"
+---
+
+"90% accuracy" sounds good. It doesn't tell you what went wrong in the other 10%, whether anyone noticed, or how long it took to fix. The usual problem with evaluating enterprise AI isn't a lack of numbers. It's looking only at the number that's easiest to get.
+
+<Summary label="Key takeaways">
+- Evaluate in three layers: did it find the right thing, did it do the right thing, and was it worth it. Looking at only one leads to bad decisions
+- One success isn't reliability: an agent that succeeds 75% of the time has only about a 42% chance of succeeding three times in a row
+- Klarna's AI assistant launched with impressive numbers. A little over a year later, its CEO said cost had weighed too heavily and quality had suffered
+</Summary>
+
+## Layer one: did it find the right thing?
+
+If your system searches documents, evaluate finding and answering separately. When an answer is wrong, you'll know which part to fix. The RAG evaluation framework Ragas proposes three aspects:[^1]
+
+| Metric | In plain terms | If it's low, check |
+|---|---|---|
+| Faithfulness | Can every claim in the answer be inferred from the retrieved content? | Whether the model is adding its own material |
+| Answer relevance | Does it address the actual question? | Whether the question was misread |
+| Context relevance | Is the retrieved content focused, with little that's irrelevant? | Search and how documents are split |
+
+In a company, add two more:
+
+- **Does it admit when it doesn't know?** If the answer isn't in the sources, the system should say so rather than guess.
+- **Is the source valid?** Is it the current version, and is this person allowed to see it?
+
+Note that a faithful answer isn't always a correct one. Given an outdated policy, a system can be perfectly faithful and still wrong.
+
+## Layer two: did it do the right thing?
+
+An agent takes action as well as answering, so check whether the work actually got done.
+
+Anthropic uses booking a flight as an example. An agent might end by saying "Your flight has been booked," but the outcome is whether a reservation exists in the database. It also suggests grading what the agent produced rather than the path it took, since agents often find valid approaches the designers didn't anticipate.[^2]
+
+We suggest recording at least these:
+
+| Metric | How to calculate it |
+|---|---|
+| Task completion rate | Tasks actually completed ÷ all tasks, based on the final state of the system |
+| Human takeover rate | Tasks a person had to take over ÷ all tasks |
+| Permission violations | Times it used a tool or data it shouldn't have. The target is 0 |
+| Cost per completed task | Total cost ÷ tasks actually completed, including the cost of failures |
+
+There's one exception to judging by results: always check the process for permissions and high-risk actions. If the agent read data it shouldn't have along the way, count it as a failure even if the final result was right. The security organization OWASP also recommends giving agents only the functions and permissions they need, and requiring human approval for high-impact actions.[^3]
+
+### One success isn't reliability
+
+Ask an agent the same question twice and it may take different paths. If it succeeds 75% of the time, the chance of three successes in a row is only about 42%.[^2]
+
+<TrendChart
+  title="Chance of succeeding every time, at 75% per run"
+  unit="%"
+  data='[{"label":"1 run","value":75.0},{"label":"2 runs","value":56.3},{"label":"3 runs","value":42.2},{"label":"4 runs","value":31.6},{"label":"5 runs","value":23.7},{"label":"6 runs","value":17.8},{"label":"7 runs","value":13.3},{"label":"8 runs","value":10.0}]'
+  caption="Method: 0.75 raised to the number of runs, assuming each run is independent. This is an illustration, not a test result."
+/>
+
+Research has observed a similar gap. In τ-bench, a 2024 benchmark simulating retail and airline support, GPT-4o completed about 61% of retail tasks on a single try. The share it completed eight times in a row fell to about 25%.[^4] Models have moved on since then, so these scores don't describe today's capability. The case for repeating your tests still stands.
+
+## Layer three: was it worth it?
+
+Once the first two layers pass, answer the question managers care about most: did the work get better?
+
+When you calculate time saved, checking and rework are the easiest things to leave out. These numbers are illustrative:
+
+| Item | Time per case |
+|---|---|
+| Original manual work | 20 minutes |
+| AI output | 2 minutes |
+| Human review | 6 minutes |
+| Rework (15% of cases redone at 20 minutes) | 3 minutes on average |
+| **AI process total** | **11 minutes** |
+
+It looks like 20 minutes became 2. It really became 11. That still helps, but it's a very different conclusion from "10 times faster."
+
+## Case: what did Klarna's numbers miss?
+
+In February 2024, the Swedish fintech Klarna shared results from its AI assistant's first month. It handled two-thirds of customer service chats, equal to the work of 700 full-time agents. Resolution time fell from 11 minutes to under 2, repeat inquiries dropped 25%, and customer satisfaction was on par with human agents.[^5]
+
+In May 2025, the CEO said that cost "unfortunately seems to have been a too predominant evaluation factor," and that the result was "lower quality." The company was investing in human support again.[^6]
+
+Klarna hadn't looked only at speed. It had reported satisfaction too. Public information doesn't explain the gap, so we can't say which metric failed. The case still offers three reminders:
+
+1. **First-month results don't show long-term performance.** Keep tracking quality
+2. **Averages hide problems.** Look at simple and complex cases separately
+3. **Agree on which metrics come first.** Otherwise cost tends to win
+
+## Five metrics are enough to start
+
+Too many metrics means no focus. For a first version, pick five:
+
+1. Task completion rate
+2. Number of serious errors
+3. How often it correctly says "I don't know" when there's no answer
+4. Total time per task, including review and rework
+5. Permission violations
+
+Treat serious errors and permission violations as hard limits. If either is exceeded, no other score justifies going live. Finally, give each metric an owner and write down what happens when it gets worse. If nobody will act on a metric, you don't need to track it.
+
+## Further reading
+
+- **[The 30-day series](https://www.data-machi.com/docs)**: a full learning path from RAG to Agentic Workflow, free to read
+- **[RAG, a Fixed Workflow, or an Agent? Start From the Problem](/en/blog/rag-workflow-or-agent-2026)**
+- **[How Do You Prove AI Actually Works? A Test Small Teams Can Run](/en/blog/prove-ai-results-2026)**
+
+If you're working through the same question, write to us at [support@data-machi.com](mailto:support@data-machi.com).
+
+---
+
+**Sources**: citations reflect public materials available at the time of writing. The decision tables and illustrative numbers are our own, not conclusions from the cited sources.
+
+[^1]: [Es et al.: Ragas: Automated Evaluation of Retrieval Augmented Generation](https://arxiv.org/pdf/2309.15217), 2023
+[^2]: [Anthropic: Demystifying Evals for AI Agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), January 9, 2026
+[^3]: [OWASP: LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
+[^4]: [Yao et al.: τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](https://arxiv.org/pdf/2406.12045), 2024
+[^5]: [Klarna: Klarna AI assistant handles two-thirds of customer service chats in its first month](https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/), February 2024. Figures are self-reported by Klarna
+[^6]: [PYMNTS: Klarna Focuses on Human-Powered Customer Service](https://www.pymnts.com/bnpl/2025/klarna-focuses-on-human-powered-customer-service/), May 2025, quoting the CEO's interview with Bloomberg
