@@ -9,13 +9,13 @@ import { asLocale } from "../../i18n";
 const copy = {
   zh: {
     title: "Blog",
-    description: "Data Machi 的產業觀察與案例拆解。",
+    description: "Data Machi 的產業觀察、方法指南與案例拆解。",
     kicker: "BLOG",
     h1: "所有文章",
   },
   en: {
     title: "Blog",
-    description: "Data Machi's industry notes and case breakdowns.",
+    description: "Data Machi's industry notes, guides, and case breakdowns.",
     kicker: "BLOG",
     h1: "All Articles",
   },
