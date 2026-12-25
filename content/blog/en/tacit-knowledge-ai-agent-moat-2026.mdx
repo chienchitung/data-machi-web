@@ -1,44 +1,63 @@
 ---
-title: "Tacit Knowledge Is Your Next Moat: What AI Agents Need You to Keep Isn't Data, It's Judgment"
+title: "How Can AI Use What Your Senior People Know? Starting From Tacit Knowledge"
 slug: "tacit-knowledge-ai-agent-moat-2026"
 date: "2026-08-27"
-summary: "When data is abundant and models are open to everyone, real competitive advantage is shifting to the judgment your best people can't put into words. Starting from an article in California Management Review, this piece explains why writing knowledge down isn't the same as making it AI-readable, and turns that gap into steps you can start on."
+summary: "Senior colleagues' judgment is often hard to put in a document. Starting from an article in California Management Review, this piece explains why AI may still struggle to use it after it becomes an SOP, and what you can start doing."
 tag: "Industry Notes"
 ---
 
-In March 2026, California Management Review (CMR), published by Berkeley Haas, ran an article by two Accenture leaders with a direct argument: once data is abundant and models are open, a company's real edge stops being its data or its models. It becomes the judgment senior people build up over years but can never quite explain, usually called tacit knowledge.[^1]
+Most companies have a few senior colleagues everyone turns to when something comes up. They can tell at a glance that something is off, but ask them to write down how they know and they may struggle to explain it. This kind of experience, built up over years and hard to turn into specific rules, is called tacit knowledge.
+
+In March 2026, California Management Review (CMR), published by Berkeley Haas, ran an article on this by two Accenture leaders. They argue that once data is abundant and models are open, so that everyone has similar tools, tacit knowledge becomes a company's competitive advantage.[^1]
+
+This article looks at why tacit knowledge matters now, then at how a company can start keeping it.
 
 <Summary label="Key takeaways">
-- Real competitive advantage is shifting from data and models to the tacit knowledge senior people build up but can't fully explain; a wave of US retirements makes this urgent, with an estimated $6.9–9.6 trillion in lost output
-- Writing knowledge down isn't the same as making it AI-readable: flattening tacit knowledge into an SOP usually keeps only the normal case, while the valuable exceptions disappear; bolting RAG onto a knowledge base doesn't fix this either, since RAG retrieves documents, not decision context
+- Tacit knowledge is experience that senior people build up over years and find hard to turn into rules. As they retire, it can leave with them
+- An SOP usually keeps only the normal case. How to handle exceptions is easily lost, and RAG alone can't easily bring it back
 - Start with one common decision that people keep asking senior colleagues about: record the exceptions, separate rules from judgment, then decide what AI can handle
 </Summary>
 
-## Why tacit knowledge is becoming the moat
+## Why does tacit knowledge matter now?
 
-Management researchers have split knowledge into two types for decades. Explicit knowledge can be written down as documents, SOPs, or rules, and is easy to copy and pass along. Tacit knowledge is the opposite: the "you know how, you just can't say why" kind of skill that, in the classic theory, spreads by working side by side and observing others, with apprenticeship as the typical example.[^2]
+Management research splits knowledge into two types:
 
-That handoff problem just got urgent. A June article in Deloitte Insights, co-written by leaders at Deloitte and eGain, cites research showing that more than 30 million Americans will turn 65 within the next four years, with an estimated $6.9 to $9.6 trillion in lost output. It may be the largest transfer of institutional knowledge in business history.[^3]
+- **Explicit knowledge** can be written down as documents, SOPs, or rules, and is easy to copy and pass along.
+- **Tacit knowledge** is knowing how to do something without being able to say why. People usually learn it by working side by side and observing others, with apprenticeship as the typical example.[^2]
 
-The article also notes that 92% of surveyed organizations fail to consistently capture knowledge from soon-to-retire employees. US job tenure has dropped from 4.6 years to 3.9 over the past decade, well below the eight-plus years Baby Boomers typically stayed. That means deep institutional memory (why a system was built a certain way, the history behind a client relationship) has no natural path to the next generation of employees.[^3]
+As senior employees retire, the loss of tacit knowledge is getting more attention. A June article in Deloitte Insights, co-written by leaders at Deloitte and eGain, cites research showing that more than 30 million Americans will turn 65 within the next four years, with an estimated $6.9 to $9.6 trillion in lost output. The authors say it may be the largest transfer of institutional knowledge in business history.[^3]
 
-The CMR piece lays out five concrete moves, which we shorten to five keywords: Map where the tacit knowledge actually lives; Codify it without flattening the nuance out of it; Embed it into semantic structures an AI Agent can reason with; Collaborate, so people and AI actually work together; and Lead, meaning leadership has to actively decide how AI gets used across the org.[^1]
+The article also notes that 92% of surveyed organizations fail to consistently capture knowledge from soon-to-retire employees. US job tenure has dropped from 4.6 years to 3.9 over the past decade, well below the eight-plus years Baby Boomers typically stayed. So experience such as why a system was built a certain way, or what has happened with a client in the past, is hard to pass on naturally to new colleagues.[^3]
 
-## Writing it down isn't the same as making it AI-readable
+The CMR article lays out five concrete moves, which we shorten to five keywords:[^1]
 
-Most companies' idea of "knowledge management" still stops at turning a veteran's experience into an SOP or a wiki page. That's exactly what the CMR piece warns against: once tacit knowledge gets flattened into a rule, what usually survives is "here's what to do in the normal case," and the actually valuable part disappears: when the rule doesn't apply, how to handle the edge case, whether it's been superseded by a newer policy.
+- **Map**: find which people and which tasks hold the tacit knowledge.
+- **Codify**: write it down while keeping the nuance.
+- **Embed**: organize it into semantic structures an AI Agent can reason with.
+- **Collaborate**: have people and AI work together.
+- **Lead**: have leadership decide how AI is used across the organization.
 
-That's also why bolting RAG onto a knowledge base doesn't solve the problem by itself. Accrete, an enterprise AI vendor, points out that RAG retrieves documents without modeling the world those documents describe.[^4] In practice, basic RAG can surface the relevant passage, but it won't automatically tell an Agent whether that document still applies, whether it's been superseded, or which rule wins when two of them conflict.
+## Once it's an SOP, can AI use it?
 
-Two papers from 2026 happen to be working on exactly this gap.
+When people think of knowledge management, they often think of turning a senior colleague's experience into an SOP or a wiki page. The CMR article cautions that when tacit knowledge is simplified straight into rules, usually only the normal case survives. In real work, what people often need to know is:
 
-One, from Japan's JAIST, takes the classic SECI knowledge-conversion model from management theory (socialization, externalization, combination, internalization) and redesigns it as "GenAI SECI." The point is to handle both explicit and tacit knowledge together, instead of only covering the explicit half the way older knowledge-management systems did.[^5]
+- When does this rule not apply?
+- How should an exception be judged?
+- Has a newer policy replaced this rule?
 
-The other, by an author at Yahoo writing in a personal capacity, is more blunt. It argues that the architectural decisions, deployment procedures, compliance policies, and incident playbooks enterprise software teams build up over time are all stuck in formats meant for humans to read, which makes them hard for an Agent to use. The bottleneck isn't model capability; it's how the knowledge is structured. The proposed fix is to break that knowledge down, compress it, and repackage it into units an Agent can execute directly, instead of dumping a pile of passages and hoping the model figures out how to use them.[^6]
+You might be wondering whether putting these documents into a RAG knowledge base would be enough.
 
-## What companies can do: turn the five moves into concrete steps
+Accrete, an enterprise AI vendor, points out that RAG retrieves documents without modeling the world those documents describe.[^4] For example, basic RAG can find the relevant passage, but it won't tell an Agent on its own whether that document still applies, or which rule to follow when two of them conflict.
 
-The CMR piece is mainly about strategy. When you get to work, the five moves can map to tasks like these:
+Two papers from 2026 look at similar problems.
+
+The first, from Japan's JAIST, takes the classic SECI knowledge-conversion model from management theory (socialization, externalization, combination, internalization) and redesigns it as "GenAI SECI." Older knowledge-management systems focused mostly on explicit knowledge, and this model aims to handle both kinds.[^5]
+
+The second is by an author at Yahoo writing in a personal capacity. It argues that the architectural decisions, deployment procedures, compliance policies, and incident playbooks enterprise software teams build up over time are mostly in formats meant for people to read, which makes them hard for an Agent to use, so the bottleneck is how the knowledge is structured. The proposed approach is to break that knowledge down, compress it, and repackage it into units an Agent can execute directly.[^6]
+
+## What can companies do?
+
+The CMR article is mainly about strategy. Here is how we map its five moves to actual tasks:
 
 | CMR's move | The problem to solve | What you can do |
 |---|---|---|
@@ -47,23 +66,29 @@ The CMR piece is mainly about strategy. When you get to work, the five moves can
 | Collaborate | How people and AI divide the work, and who can step in | Specify when the system must stop and ask, and record why people change its output |
 | Lead | Who's accountable for how AI gets used | Give each process an owner who decides its scope, its standards, and when to switch it off |
 
-## Start with one decision
+## How do you start capturing senior colleagues' experience?
 
-You don't need to capture the whole company's knowledge at once. Pick one common decision that people keep asking senior colleagues about, such as "Should we make an exception for this return?" Here's an illustrative example:
+You don't need to capture the whole company's knowledge at once. Pick one common decision that people keep asking senior colleagues about. Take "Should we make an exception for this return?" as an illustrative example. The SOP and a senior colleague may see it differently:
 
 <Contrast>
 - **What the SOP says** No returns more than 30 days after purchase.
 - **What a senior colleague also considers** Did we ship late? Is this a long-time customer's first request? Would an exception become a habit? Above what amount should a manager decide?
 </Contrast>
 
-The second set of questions is what you need to keep. In an interview, you can ask:
+These extra questions usually don't appear in the SOP, so they're worth spending time on in an interview. You can try asking:
 
 1. When did you last go against the rule, and what was the situation?
 2. What information did you look at before deciding?
 3. What would have changed your decision?
 4. Where do new people most often get this wrong?
 
-After collecting five to ten real cases, sort what you learned into three groups: what can be written as a rule, what needs a lookup, and what a person must judge. AI can start helping with the first two. For the third, let AI gather the information and leave the decision to a person.
+After collecting five to ten real cases, you can sort what you learned into three groups:
+
+- **Can be written as a rule**: for example, the amount above which a manager must be asked. Code can handle this.
+- **Needs a lookup**: for example, the customer's order history. AI can help find it.
+- **Needs a person's judgment**: for example, whether to make an exception for a long-term relationship. AI can gather the information, and a person decides.
+
+Even if you haven't started adopting AI, these records will help new colleagues get up to speed.
 
 ## Further reading
 

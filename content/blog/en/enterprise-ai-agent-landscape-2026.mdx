@@ -2,29 +2,38 @@
 title: "Why Enterprise AI Agent Projects Stall, and Five Things to Settle Before Choosing a Platform"
 slug: "enterprise-ai-agent-landscape-2026"
 date: "2026-08-20"
-summary: "The enterprise AI Agent market is growing fast, but projects often stall for reasons other than tooling. This piece rounds up the research, compares four kinds of platforms, and lists five questions to answer before choosing one."
+summary: "The enterprise AI Agent market is growing fast, yet many projects stall partway. This piece rounds up the research, compares four kinds of platforms, and lists five questions to answer before choosing one."
 tag: "Industry Notes"
 ---
 
-The enterprise AI Agent market is growing fast, but in our view, most projects don't fail because the model isn't smart enough or there aren't enough platforms to choose from. They fail because **teams lack a shared mental model for how an Agent should be designed and trusted**. Existing platforms (LangChain, Dify, Copilot Studio, Salesforce Agentforce, iKala Nexus, and others) solve "how do you build and run an Agent." An earlier question needs answering first: how might this Agent fail, and which decisions should an AI make or not make?
+When a company wants to adopt an AI Agent, it usually starts by comparing platforms. There are plenty to choose from, including LangChain, Dify, Copilot Studio, Salesforce Agentforce, and iKala Nexus, and any of them can help a team build an Agent and get it running.
+
+Before that comparison, though, some questions are easy to skip:
+
+- Where might this Agent go wrong?
+- Which decisions can go to AI, and which should stay with people?
+
+We think many projects stall partly because the team hasn't agreed on these first. This article looks at the market and how the platforms differ, then lists five questions to answer before choosing one.
 
 <Summary label="Key takeaways">
-- The AI Agent market is growing fast (a projected 49.6% CAGR for 2026–2033), but Gartner predicts over 40% of agentic AI projects will be canceled by the end of 2027 due to escalating costs, unclear business value, or inadequate risk controls
-- Reliability compounds step by step: a 95%-reliable single step drops to roughly 60% success after chaining 10 steps; one analysis of 10,000+ failure events also found hallucination behind less than 10%, while execution and action failures keep rising
-- Existing platforms (dev frameworks, low-code tools, big-tech ecosystems, Taiwan-local brands) all solve "how to build and run an Agent." Which decisions an AI should and shouldn't make is still something the company has to work out for itself
+- The AI Agent market is growing fast, but Gartner predicts over 40% of agentic AI projects will be canceled by the end of 2027 due to escalating costs, unclear business value, or inadequate risk controls
+- If each step is 95% reliable, the overall success rate drops to roughly 60% after chaining 10 steps
+- A platform can help you build an Agent. Which decisions to hand to AI is still something your team needs to discuss first
 </Summary>
 
-## A fast-growing market with a high risk of cancellation
+## The market is growing fast, so why are projects being canceled?
 
 The global AI Agent market is estimated at roughly $10.9B in 2026, with a projected 49.6% CAGR from 2026 to 2033.[^1] Gartner also projects that by the end of 2026, 40% of enterprise applications will embed task-oriented AI Agents.[^2]
 
-But growth has a flip side: a high risk of failure. Gartner predicts that over 40% of agentic AI projects will be canceled by the end of 2027 because of **escalating costs, unclear business value, or inadequate risk controls**.[^3] None of those is "the model isn't smart enough"; to us, they look more like gaps in engineering and governance.
+At the same time, Gartner predicts that over 40% of agentic AI projects will be canceled by the end of 2027 because of **escalating costs, unclear business value, or inadequate risk controls**.[^3] These reasons mostly come down to how projects are planned and managed, so switching to a stronger model may not fix them.
 
 Taiwanese enterprises face similar pain points. The Taiwan head of Infobip, a cloud communications platform, names three: **data silos** (CRM, ERP, and other data is scattered, so the AI can't get complete information), **token cost** (companies hesitate over cost and system integration), and an **expectation and skills gap** (front-line teams expect a lot, while back-end IT doesn't know how to build a stable architecture).[^4]
 
-## Why "looks like it works" and "actually ready for production" are different things
+## The demo went well, so why does it fail in production?
 
-One often-overlooked number captures the problem well: if a single Agent step is 95% reliable, that sounds high enough. But once that Agent needs to chain 10 steps to complete a task, the overall success rate drops to roughly 60%, because error compounds step by step rather than averaging out. This is exactly where multi-step Agentic Workflows get most easily underestimated.
+Suppose each step an Agent takes is 95% reliable. That sounds high. But if it needs to chain 10 steps to finish a task, the overall success rate drops to roughly 60%.
+
+Every step is another chance to go wrong, so the more steps there are, the lower the chance of getting all of them right. Demos usually run only a few steps, which makes this easy to underestimate.
 
 <TrendChart
   title="Success rate after compounding a 95%-reliable step across 10 steps"
@@ -33,24 +42,24 @@ One often-overlooked number captures the problem well: if a single Agent step is
   caption="Method: success rate = 0.95 raised to the number of steps. Each step's reliability is assumed independent; real-world numbers vary by task and tooling. This is only meant to illustrate the scale of the compounding effect."
 />
 
-Another shift worth noting: ChatSee, an AI monitoring vendor, analyzed more than 10,000 enterprise AI failure events and tied less than 10% to hallucination. The largest group was **issues never actually resolved or escalated** (31.1%), while **execution and action failures**, such as calling the wrong tool, rose about 62% from Q2 2024.[^5] That's one vendor's data, not a market-wide rate, but the direction is clear: swapping in a more accurate model won't solve most of this. More often it comes back to system design: who's responsible for computation, who's responsible for judgment, and who can step in when something goes wrong.
+ChatSee, an AI monitoring vendor, also analyzed more than 10,000 enterprise AI failure events and tied less than 10% to hallucination. The largest group was **issues never actually resolved or escalated** (31.1%), while **execution and action failures**, such as calling the wrong tool, rose about 62% from Q2 2024.[^5] This is one vendor's data and doesn't represent the whole market, but it's a useful reference. Along with making answers more accurate, teams need to decide at the design stage what handles calculation, who makes the judgment calls, and who can step in when something goes wrong.
 
-## What the existing platforms actually solve
+## What kinds of platforms are there?
 
-Laying out the options at home and abroad, we'd roughly group them into four lanes:
+We roughly group the common options in Taiwan and abroad into four types:
 
-| Lane | Representative platforms | Best for | Main limitation |
+| Type | Representative platforms | Best for | Main limitation |
 |---|---|---|---|
 | Dev frameworks | LangChain / LangGraph | Engineering teams that want full code-level control | Maximum flexibility, but also the heaviest engineering investment |
 | Low-code / open source | Dify, n8n, Coze, Langflow | PMs, marketers, SMBs that want to prototype fast | Feature sets look increasingly alike (RAG, multi-model, and no-code are now common), so it's hard to differentiate on the feature list alone |
 | Big-tech ecosystems | Microsoft Copilot Studio, Salesforce Agentforce | Enterprises already deeply committed to that ecosystem | Vendor lock-in; one vendor estimates a 10-person team's first year on Agentforce at roughly $130–140K,[^6] and its pricing has changed repeatedly within two years[^7] |
 | Taiwan-local brands | iKala Nexus, AltaBots.ai (Data-DI), 91APP AgentOne, MaiAgent, EgentWrX | Enterprises that need Chinese-language context, on-prem deployment, or hands-on consulting | Mostly bundled with consulting services or a specific industry vertical, so harder to self-serve and scale |
 
-The shared assumption across all four lanes is: **the team already knows what problem it's solving, and how to judge whether this Agent is trustworthy**. In reality, most teams stall before that assumption even holds, so converging feature lists don't make a project any more likely to succeed.
+Whichever type you choose, the team needs to know what problem it's solving and how to judge whether the Agent is doing well. If those two things haven't been discussed, it's hard to see results even on a full-featured platform.
 
-## How to pick among the Taiwan-local brands
+## How do the Taiwan-local brands differ?
 
-The local field looks crowded, but pull it apart and the entry points differ more than they first appear:
+If you need Chinese-language context, on-prem deployment, or consulting support, you may be considering a Taiwan-local brand. Here is how five of them position themselves:
 
 | Platform | Positioning | Deployment | Key differentiator |
 |---|---|---|---|
@@ -60,11 +69,13 @@ The local field looks crowded, but pull it apart and the entry points differ mor
 | MaiAgent | Enterprise AI assistants, knowledge management, smart customer service | SaaS / cloud / on-prem / hybrid | ISO 27001 and 27701 certified; claims RAG accuracy of 95% or higher[^11] |
 | EgentWrX (formerly EgentHub) | Turning company SOPs and know-how into reusable Agent skills | Cloud / on-prem / hybrid | Four permission layers and full audit trails; connects to ERP and CRM via MCP, and supports AD/SSO[^12] |
 
-What these five have in common is that **they're all moving toward "an AI asset the enterprise owns and can govern itself."** The difference is in what they solve for first: data security and governance (MaiAgent and EgentWrX's certifications and audit trails), a specific industry scenario (91APP), or the talent gap during rollout (AltaBots' hands-on consulting). That reinforces the earlier point: **platforms are no longer competing on whether a feature exists, but on whether the enterprise trusts this Agent enough to put it into production.**
+Going by their public materials, all five talk about letting companies own and manage their AI, but they start from different places. For example, if data security and audit trails matter most, look at MaiAgent and EgentWrX first. If you're in retail or food service, look at 91APP. If you're short on people for the rollout, AltaBots.ai offers hands-on consulting.
 
-## Five questions to answer before choosing a platform
+Most of the table comes from the vendors' own descriptions, so we suggest asking them to demonstrate with your data when you evaluate them.
 
-You can swap one platform's features for another's. No platform can answer these for you:
+## What should you answer before choosing a platform?
+
+We suggest discussing these five questions with your team before comparing platforms:
 
 1. **Which piece of work are you improving?** Be able to say who does it, how often, and how long it takes now.
 2. **Where is the data, and who can see it?** List the source systems, owners, and permissions, then check whether the platform can connect.
@@ -72,9 +83,14 @@ You can swap one platform's features for another's. No platform can answer these
 4. **What happens when it's wrong?** Can it be undone, how soon would someone notice, and which actions need a person's approval?
 5. **What counts as success?** Set the pass mark before you start the pilot.
 
-If you can't answer most of these, there's no rush to compare platforms. Take one real task and write down the answers with the people who do it. That usually helps more than another product demo.
+If you can't answer most of these, there's no rush to compare platforms. Take one real task and write down the answers with the people who do it. Along the way, you'll usually find out what information is still missing.
 
-Once the answers are clear, the choice gets simpler. If you need full control, look at development frameworks. To prototype fast, look at low-code tools. If your data already lives in one ecosystem, start with that vendor. If you're short on people or need on-premises deployment, look for a local provider that offers hands-on support.
+As the answers become clearer, match them to the four types above:
+
+- If you need full control over the details, look at development frameworks.
+- If you want to prototype fast, look at low-code tools.
+- If most of your data lives in one ecosystem, start with that vendor.
+- If you're short on people or need on-premises deployment, look for a local provider that offers hands-on support.
 
 ## Further reading
 
