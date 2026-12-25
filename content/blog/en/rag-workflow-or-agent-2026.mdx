@@ -2,120 +2,123 @@
 title: "RAG, a Fixed Workflow, or an Agent? Start From the Problem"
 slug: "rag-workflow-or-agent-2026"
 date: "2026-12-25"
-summary: "Your manager says, 'Let's build an AI agent too.' Now what? One flowchart to tell when to use RAG, a fixed workflow, or an agent, plus the pitfalls Air Canada and legal AI tools ran into."
+summary: "Your team wants to build an AI agent. Where do you start? A flowchart for when RAG, a fixed workflow, or an agent fits, with cases from Air Canada and legal AI tools."
 tag: "Guides"
 ---
 
-Picture a meeting where a manager says:
+When companies talk about adopting AI these days, a conversation like this comes up a lot:
 
-> "Let's build an AI agent too."
+"Let's build an AI agent too."
 
-Someone usually asks next, "Which platform should we use?" Far fewer people ask, "**What do we actually want it to do?**"
+People then start comparing platforms and asking for quotes, and it's easy to skip the question of what problem the agent is meant to solve. A team that only wanted to look up the leave policy can end up with an agent that picks its own tools and steps. It takes more time, costs more, and may still get the answer wrong.
 
-Get those in the wrong order and things go sideways. You only wanted to look up the leave policy, and you end up with an agent that thinks for itself and picks its own tools. It's slow, it's expensive, and it still might not get the answer right.
+So this article goes back to the problem itself. I'll go through where RAG, fixed workflows, and agents each fit, along with two cases that show what can happen in practice.
 
 <Summary label="Key takeaways">
-- Look at the problem you're solving, then decide between RAG, a fixed workflow, and an agent
-- A cited source doesn't mean a correct answer. Even professional legal AI tools hallucinated in 17% to 33% of responses
-- Start with the simplest approach, and upgrade only when it really isn't enough
+- Work out what problem you're solving first, then decide between RAG, a fixed workflow, and an agent
+- AI that looks things up can still be wrong. In a 2024 test, professional legal tools hallucinated in 17% to 33% of responses
+- Start with a simple approach, and consider upgrading when it isn't enough
 </Summary>
 
-## Think of it as a new colleague
+## What are RAG, fixed workflows, and agents?
 
-Imagine the AI is someone who joined today. These are three ways to hand them work:
+Put simply, think of the AI as a colleague who has just joined. These are three ways to hand them work:
 
-- **RAG**: you give them a cabinet of company documents and say, "Check these before you answer."
-- **Fixed workflow**: you give them a checklist. Do step one, then step two, and just follow it.
-- **Agent**: you give them only the goal. What to look up, and in what order, is up to them.
+- **RAG**: give them a cabinet of company documents and ask them to check it before answering.
+- **Fixed workflow**: give them a checklist with step one and step two written down, and have them follow it in order.
+- **Agent**: give them only the goal, and let them decide what to look up and what to do first.
 
-Would you let a new colleague decide everything on day one? Probably not. The same goes for AI. **How much freedom to give it depends on whether the task is worth it, and whether you can live with a mistake.**
+On a new colleague's first day, we usually don't let them decide everything. We see what they're familiar with, then hand over more over time. AI works the same way. How much freedom to give it depends on whether we can live with the mistakes.
 
-Anthropic says much the same: find the simplest solution first, add complexity only when you need it, and accept that sometimes you don't need an agent at all.[^1]
+Anthropic gives similar advice from its own development experience: find the simplest solution first, add complexity when you need it, and accept that some cases don't need an agent at all.[^1]
 
-## So which one do I pick?
+## How do you decide which one to use?
 
-Start at the top and follow the arrows:
+I've put the order of questions into the flowchart below. Take a task you have in mind, start at the top, and follow the arrows:
 
 <ChoiceFlow
-  title="One picture: how should you hand this task to AI?"
+  title="How to hand a task to AI"
   alt="Flowchart. First ask whether a mistake would be costly and hard to spot. If yes, a person decides and AI helps prepare. If no, ask whether the answer already exists. If it does, use RAG for text and query the data directly for numbers. If it doesn't and the task takes steps, use a fixed workflow when you can write the steps down, and an agent only when you can't."
   data='{"start":"A task for AI","risk":["Costly","and hard to","spot if wrong?"],"riskYes":"Yes","riskNo":"No","known":["Does the","answer already","exist?"],"knownYes":"Yes","knownNo":"No","source":["Is it in text","or in","numbers?"],"sourceLeft":"Text","sourceRight":"Numbers","steps":["Can you write","the steps","down?"],"stepsLeft":"Yes","stepsRight":"No","human":["A person","decides"],"rag":["RAG"],"data":["Query","the data"],"workflow":["Fixed","workflow"],"agent":["Agent"]}'
 />
 
-Notice where the agent sits? Bottom right. You only get there when there's no ready answer and you can't write the steps down.
+As the chart shows, you reach the agent when there's no ready answer and the steps are hard to write down in advance.
 
-A few examples make it clearer:
+For example, here are some questions that often come up at work:
 
-- "Can I fly business class on this trip?" The answer is in the policy. Use **RAG**.
-- "What are this month's sales?" The answer is a number, so **query the data directly**. Don't send the model hunting for numbers in documents, and don't let it do the math in its head.
-- "Send the sales report every Monday morning." Same steps every time. Use a **fixed workflow**.
-- "Why did sales suddenly drop?" You need to see the numbers before you know whether to check complaints, stock, or project status. That's where an **agent** fits.
-- "Should we make this payment?" A mistake here is painful. Let AI gather the information, and **let a person decide**.
+- **"Can I fly business class on this trip?"** The answer is in the company policy, so RAG fits.
+- **"What are this month's sales?"** The answer is a number. Query the database directly and let code do the calculation.
+- **"Send the sales report every Monday morning."** The steps are the same every time, so a fixed workflow fits.
+- **"Why did sales suddenly drop?"** You need to see the numbers before you know whether to look into complaints, stock, or project status. This is where an agent fits.
+- **"Should we make this payment?"** A wrong payment is hard to undo. AI can help gather the information, and a person makes the decision.
 
-Real work often mixes these. An agent looking into a sales drop might use RAG to check a policy along the way. So **RAG can be one of the agent's tools. It isn't one or the other.**
+Of course, real work often mixes these. An agent looking into a sales drop might use RAG to check a company policy along the way. In that case, RAG is one of the agent's tools.
 
-Still leaning toward an agent? Check it against the three situations OpenAI lists: decisions that need nuanced judgment, rules that have become hard to maintain, and heavy use of unstructured data. If none of them fit, ordinary rule-based code may be enough.[^2]
+If you think you need an agent, you can also check it against the three situations OpenAI lists: decisions that need nuanced judgment, rules that have become hard to maintain, and heavy use of unstructured data. If none of them apply, ordinary rule-based code may be enough.[^2]
 
-## Hold on, you might not even need RAG
+## Do you need RAG if you don't have much content?
 
-If you only have a few documents, try giving the model all of them.
+Not necessarily. If you only have a few documents, try pasting all of them into the model and see how well it answers.
 
-In 2024, Anthropic noted that content under 200,000 tokens (about 500 pages) can go straight into the prompt without RAG.[^3] That figure was for its models at the time. How much you can fit depends on your model, cost, and how long you're willing to wait.
+In a 2024 article, Anthropic noted that content under 200,000 tokens (about 500 pages) can go straight into the prompt without RAG.[^3] That figure was for its models at the time, though. How much you can fit depends on the model you use, the cost, and how long you're willing to wait.
 
-The idea is still useful: spend an afternoon on the simplest approach before spending a month building a system.
+So before spending time on building a system, I'd suggest testing with the documents you already have. That may be enough to solve the problem.
 
-## Pitfall one: the answer was on the website, and the bot still got it wrong
+## Case 1: Air Canada's chatbot
 
-In 2022, a passenger whose grandmother had died asked Air Canada's website chatbot about bereavement fares. It told them they could buy a ticket first and claim the difference within 90 days.
+In 2022, a passenger whose grandmother had died asked the chatbot on Air Canada's website how to apply for a bereavement fare. It replied that they could buy a ticket first and claim the difference within 90 days.
 
-They did. The airline said no, because the discount didn't apply to completed travel.
+The passenger did that, and the airline later refused, because the discount couldn't be claimed for completed travel.
 
-What Air Canada argued next is the memorable part. It said the chatbot was "a separate legal entity" responsible for its own words. The tribunal didn't buy it. It held the company responsible for everything on its website and ordered it to pay about C$812.[^4]
+Air Canada argued that the chatbot was "a separate legal entity" responsible for its own words. The tribunal disagreed. It held the company responsible for all the information on its website and ordered it to pay about C$812.[^4]
 
-Reports don't say what technology was behind the bot, so we can't blame RAG. One thing is clear, though: **customers don't care whether an AI or a person said it. To them, your company said it.**
+Reports don't mention what technology was behind the chatbot, so we can't tell whether RAG was involved. What we can see is that when AI tells a customer something wrong, the responsibility comes back to the company.
 
-For questions with a standard answer, like policies, the goal isn't to make the AI sound more natural. It's to make sure it says what the official policy says, and shows where that came from.
+So for questions with a standard answer, like policies, I'd suggest checking before launch that the AI's answers match the official policy, and showing the source so customers can check it themselves.
 
-## Pitfall two: with RAG, it won't make things up, right?
+## Case 2: Legal AI tools that look things up still get it wrong
 
-Sadly, it still can.
+You might be thinking: if the AI looks things up before answering, surely it won't get things wrong?
 
-Researchers from Stanford and other universities put more than 200 legal questions to several professional legal research tools. These tools look things up before answering, and they did beat a general-purpose chatbot. Even so, products from LexisNexis and Thomson Reuters hallucinated in 17% to 33% of responses.[^5]
+Researchers from Stanford and other universities tested several professional legal research tools with more than 200 legal questions. All of these tools look things up before answering. They did perform better than a general-purpose chatbot, but products from LexisNexis and Thomson Reuters still hallucinated in 17% to 33% of responses, meaning the answer was incorrect, or the source it cited didn't support what it said.[^5]
 
-That was in 2024, and today's products may be better. The reasons still hold: the tool can pull the wrong document, pull an old version, or pull the right one and misread it.
+That test was in 2024, and today's products may have improved. When you use RAG, there are still a few places to check for errors:
 
-Give a new colleague a full cabinet of files and they still won't always open it to the right page.
+- Did it find the wrong document?
+- Did it find an outdated version of the policy?
+- Did it find the right document but misread it?
 
-## When should you upgrade to an agent?
+So after a RAG system goes live, its answers and sources still need regular spot checks.
 
-Look for three signals:
+## When should you consider upgrading to an agent?
 
-1. Your workflow keeps collecting "if this, then that" rules, and every new situation means changing code
-2. People's questions often span several systems, and the order of lookups is different each time
-3. You already have a set of test questions that can show the change is an improvement
+If you already have a fixed workflow or RAG running, it's worth evaluating an agent when you start to see these:
 
-The third is the one people skip. If you can't say what's going wrong now, moving to an agent will only make it harder to tell.
+- The workflow keeps collecting "if this, then that" rules, and every new situation means changing code.
+- People's questions often span several systems, and the order of lookups is different each time.
 
-## Just remember one thing
+Before upgrading, prepare a set of test questions and record how many the current approach gets right. That gives you something to compare against once you switch.
 
-**Don't start with "Should we build an agent?" Start with "Where is the answer, and can we write down the steps?"**
+## Closing thoughts
 
-Next time someone in a meeting says "Let's do AI," ask them to finish this sentence first:
+If your team is also discussing whether to build an AI agent, sit down with the people who actually do the work and fill this in together:
 
 > I want to help ____ (who) get ____ (what) done, and the information is in ____. If ____ happens, a person has to decide.
 
-Once they can fill it in, the right approach is usually clear.
+Then go back to the flowchart, and it should become clearer which approach to start with. If you find it hard to say where the information is, that's fine. Start by organizing it. You'll need it whichever kind of AI you end up using.
+
+I hope this gives you another angle to bring to your next meeting!
 
 ## Further reading
 
 - **[The 30-day series](https://www.data-machi.com/docs)**: a full learning path from RAG to Agentic Workflow, free to read
 - **[Why Enterprise AI Agent Projects Stall, and Five Things to Settle Before Choosing a Platform](/en/blog/enterprise-ai-agent-landscape-2026)**
 
-If you're working through the same question, write to us at [support@data-machi.com](mailto:support@data-machi.com).
+If you're facing a similar question, write to [support@data-machi.com](mailto:support@data-machi.com) and let's talk.
 
 ---
 
-**Sources**: citations reflect public materials available at the time of writing. The decision steps and illustrative numbers are our own, not conclusions from the cited sources.
+**Sources**: citations reflect public materials available at the time of writing. The flowchart and the order of questions are my own, not conclusions from the cited sources.
 
 [^1]: [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents), December 19, 2024
 [^2]: [OpenAI: A Practical Guide to Building Agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf)
