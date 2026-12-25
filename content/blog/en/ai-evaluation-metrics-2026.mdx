@@ -2,20 +2,26 @@
 title: "Choosing Metrics for Enterprise AI: From Answer Quality to Work Results"
 slug: "ai-evaluation-metrics-2026"
 date: "2026-12-24"
-summary: "High accuracy doesn't mean the work got better. We split enterprise AI evaluation into three layers: did it find the right thing, did it do the right thing, and was it worth it. Klarna shows what efficiency numbers can miss."
+summary: "Which numbers should you watch once AI goes live? We group them into three layers: whether it found the right content, whether the work got done, and whether it was worth it, with Klarna's AI assistant as a case."
 tag: "Guides"
 draft: true
 ---
 
-"90% accuracy" sounds good. It doesn't tell you what went wrong in the other 10%, whether anyone noticed, or how long it took to fix. The usual problem with evaluating enterprise AI isn't a lack of numbers. It's looking only at the number that's easiest to get.
+Once an AI system goes live, reports often carry a number like "90% accuracy." It sounds good, but ask a little further and many questions may still be open:
+
+- What went wrong in the other 10%?
+- Did anyone notice when it was wrong?
+- How long did the mistakes take to fix?
+
+Accuracy is usually the easiest number to get, so it's easy to stop there. This article groups evaluation metrics for enterprise AI into three layers. Compare them with your own project and see what you aren't tracking yet.
 
 <Summary label="Key takeaways">
-- Evaluate in three layers: did it find the right thing, did it do the right thing, and was it worth it. Looking at only one leads to bad decisions
-- One success isn't reliability: an agent that succeeds 75% of the time has only about a 42% chance of succeeding three times in a row
-- Klarna's AI assistant launched with impressive numbers. A little over a year later, its CEO said cost had weighed too heavily and quality had suffered
+- Evaluation can be split into three layers: whether it found the right content, whether the work got done, and whether it was worth it
+- Test the same task more than once. An agent that succeeds 75% of the time has about a 42% chance of succeeding three times in a row
+- Klarna's AI assistant did well in its first month. A little over a year later, its CEO said cost had weighed too heavily and quality had suffered
 </Summary>
 
-## Layer one: did it find the right thing?
+## Layer one: did it find the right content?
 
 If your system searches documents, evaluate finding and answering separately. When an answer is wrong, you'll know which part to fix. The RAG evaluation framework Ragas proposes three aspects:[^1]
 
@@ -30,15 +36,15 @@ In a company, add two more:
 - **Does it admit when it doesn't know?** If the answer isn't in the sources, the system should say so rather than guess.
 - **Is the source valid?** Is it the current version, and is this person allowed to see it?
 
-Note that a faithful answer isn't always a correct one. Given an outdated policy, a system can be perfectly faithful and still wrong.
+Keep in mind that a faithful answer can still be wrong. If the system finds an outdated policy and answers from it, faithfulness will score high even though the answer no longer applies.
 
-## Layer two: did it do the right thing?
+## Layer two: did the work get done?
 
 An agent takes action as well as answering, so check whether the work actually got done.
 
 Anthropic uses booking a flight as an example. An agent might end by saying "Your flight has been booked," but the outcome is whether a reservation exists in the database. It also suggests grading what the agent produced rather than the path it took, since agents often find valid approaches the designers didn't anticipate.[^2]
 
-We suggest recording at least these:
+Here are some metrics you can start recording:
 
 | Metric | How to calculate it |
 |---|---|
@@ -47,9 +53,9 @@ We suggest recording at least these:
 | Permission violations | Times it used a tool or data it shouldn't have. The target is 0 |
 | Cost per completed task | Total cost ÷ tasks actually completed, including the cost of failures |
 
-There's one exception to judging by results: always check the process for permissions and high-risk actions. If the agent read data it shouldn't have along the way, count it as a failure even if the final result was right. The security organization OWASP also recommends giving agents only the functions and permissions they need, and requiring human approval for high-impact actions.[^3]
+For permissions and high-risk actions, though, the process needs checking too. For example, if the agent gave the right answer but read data it shouldn't have along the way, that still counts as a failure. The security organization OWASP also recommends giving agents only the functions and permissions they need, and requiring human approval for high-impact actions.[^3]
 
-### One success isn't reliability
+### Test the same task more than once
 
 Ask an agent the same question twice and it may take different paths. If it succeeds 75% of the time, the chance of three successes in a row is only about 42%.[^2]
 
@@ -59,11 +65,11 @@ Ask an agent the same question twice and it may take different paths. If it succ
   caption="Method: 0.75 raised to the number of runs, assuming each run is independent. This is an illustration, not a test result."
 />
 
-Research has observed a similar gap. In τ-bench, a 2024 benchmark simulating retail and airline support, GPT-4o completed about 61% of retail tasks on a single try. The share it completed eight times in a row fell to about 25%.[^4] Models have moved on since then, so these scores don't describe today's capability. The case for repeating your tests still stands.
+Research has observed a similar gap. In τ-bench, a 2024 benchmark simulating retail and airline support, GPT-4o completed about 61% of retail tasks on a single try. The share it completed eight times in a row fell to about 25%.[^4] Models have moved on since then, so these scores don't describe today's capability. Running each test several times is still a useful way to see how stable a system is.
 
 ## Layer three: was it worth it?
 
-Once the first two layers pass, answer the question managers care about most: did the work get better?
+Once the first two layers look fine, the next question is the one managers usually ask: did the work get better?
 
 When you calculate time saved, checking and rework are the easiest things to leave out. These numbers are illustrative:
 
@@ -74,23 +80,25 @@ When you calculate time saved, checking and rework are the easiest things to lea
   caption="Illustrative numbers. Assumes 15% of cases are redone at 20 minutes, adding 3 minutes per case on average."
 />
 
-It looks like 20 minutes became 2. It really became 11. That still helps, but it's a very different conclusion from "10 times faster."
+If you count only the AI's output time, 20 minutes became 2, or 10 times faster. With review and rework included it's 11 minutes, which saves a little under half. That still helps, but use the second figure when you weigh it against the cost.
 
-## Case: what did Klarna's numbers miss?
+## Case: Klarna's AI assistant
 
 In February 2024, the Swedish fintech Klarna shared results from its AI assistant's first month. It handled two-thirds of customer service chats, equal to the work of 700 full-time agents. Resolution time fell from 11 minutes to under 2, repeat inquiries dropped 25%, and customer satisfaction was on par with human agents.[^5]
 
 In May 2025, the CEO said that cost "unfortunately seems to have been a too predominant evaluation factor," and that the result was "lower quality." The company was investing in human support again.[^6]
 
-Klarna hadn't looked only at speed. It had reported satisfaction too. Public information doesn't explain the gap, so we can't say which metric failed. The case still offers three reminders:
+Along with speed, Klarna had also reported customer satisfaction. Public information doesn't explain where the later gap came from, so we can't say which metric went wrong.
 
-1. **First-month results don't show long-term performance.** Keep tracking quality
-2. **Averages hide problems.** Look at simple and complex cases separately
-3. **Agree on which metrics come first.** Otherwise cost tends to win
+To apply this to your own project, you could start with these questions:
 
-## Five metrics are enough to start
+- After the first month, is anyone still tracking quality?
+- Are simple and complex cases looked at separately?
+- Has the team discussed which comes first when cost and quality conflict?
 
-Too many metrics means no focus. For a first version, pick five:
+## Which metrics should you start with?
+
+That may look like a lot to track. If this is your first set of metrics, you can start with these five:
 
 1. Task completion rate
 2. Number of serious errors
@@ -98,7 +106,9 @@ Too many metrics means no focus. For a first version, pick five:
 4. Total time per task, including review and rework
 5. Permission violations
 
-Treat serious errors and permission violations as hard limits. If either is exceeded, no other score justifies going live. Finally, give each metric an owner and write down what happens when it gets worse. If nobody will act on a metric, you don't need to track it.
+We suggest treating serious errors and permission violations as hard limits. If either is exceeded, hold off on going live even when the other scores are high.
+
+It also helps to give each metric an owner and write down in advance what happens when it gets worse. If nobody would act on a metric, leave it out for now and spend the time on the ones that matter more.
 
 ## Further reading
 

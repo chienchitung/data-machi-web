@@ -12,7 +12,7 @@ When companies talk about adopting AI these days, a conversation like this comes
 
 People then start comparing platforms and asking for quotes, and it's easy to skip the question of what problem the agent is meant to solve. A team that only wanted to look up the leave policy can end up with an agent that picks its own tools and steps. It takes more time, costs more, and may still get the answer wrong.
 
-So this article goes back to the problem itself. I'll go through where RAG, fixed workflows, and agents each fit, along with two cases that show what can happen in practice.
+So this article goes back to the problem itself. We'll go through where RAG, fixed workflows, and agents each fit, along with two cases that show what can happen in practice.
 
 <Summary label="Key takeaways">
 - Work out what problem you're solving first, then decide between RAG, a fixed workflow, and an agent
@@ -34,7 +34,7 @@ Anthropic gives similar advice from its own development experience: find the sim
 
 ## How do you decide which one to use?
 
-I've put the order of questions into the flowchart below. Take a task you have in mind, start at the top, and follow the arrows:
+We've put the order of questions into the flowchart below. Take a task you have in mind, start at the top, and follow the arrows:
 
 <ChoiceFlow
   title="How to hand a task to AI"
@@ -62,7 +62,7 @@ Not necessarily. If you only have a few documents, try pasting all of them into 
 
 In a 2024 article, Anthropic noted that content under 200,000 tokens (about 500 pages) can go straight into the prompt without RAG.[^3] That figure was for its models at the time, though. How much you can fit depends on the model you use, the cost, and how long you're willing to wait.
 
-So before spending time on building a system, I'd suggest testing with the documents you already have. That may be enough to solve the problem.
+So before spending time on building a system, we'd suggest testing with the documents you already have. That may be enough to solve the problem.
 
 ## Case 1: Air Canada's chatbot
 
@@ -74,7 +74,7 @@ Air Canada argued that the chatbot was "a separate legal entity" responsible for
 
 Reports don't mention what technology was behind the chatbot, so we can't tell whether RAG was involved. What we can see is that when AI tells a customer something wrong, the responsibility comes back to the company.
 
-So for questions with a standard answer, like policies, I'd suggest checking before launch that the AI's answers match the official policy, and showing the source so customers can check it themselves.
+So for questions with a standard answer, like policies, we'd suggest checking before launch that the AI's answers match the official policy, and showing the source so customers can check it themselves.
 
 ## Case 2: Legal AI tools that look things up still get it wrong
 
@@ -99,15 +99,13 @@ If you already have a fixed workflow or RAG running, it's worth evaluating an ag
 
 Before upgrading, prepare a set of test questions and record how many the current approach gets right. That gives you something to compare against once you switch.
 
-## Closing thoughts
+## Conclusion
 
 If your team is also discussing whether to build an AI agent, sit down with the people who actually do the work and fill this in together:
 
 > I want to help ____ (who) get ____ (what) done, and the information is in ____. If ____ happens, a person has to decide.
 
 Then go back to the flowchart, and it should become clearer which approach to start with. If you find it hard to say where the information is, that's fine. Start by organizing it. You'll need it whichever kind of AI you end up using.
-
-I hope this gives you another angle to bring to your next meeting!
 
 ## Further reading
 
@@ -118,7 +116,7 @@ If you're facing a similar question, write to [support@data-machi.com](mailto:su
 
 ---
 
-**Sources**: citations reflect public materials available at the time of writing. The flowchart and the order of questions are my own, not conclusions from the cited sources.
+**Sources**: citations reflect public materials available at the time of writing. The flowchart and the order of questions are our own, not conclusions from the cited sources.
 
 [^1]: [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents), December 19, 2024
 [^2]: [OpenAI: A Practical Guide to Building Agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf)

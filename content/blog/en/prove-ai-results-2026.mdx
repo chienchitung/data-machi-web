@@ -2,20 +2,24 @@
 title: "How Do You Prove AI Actually Works? A Test Small Teams Can Run"
 slug: "prove-ai-results-2026"
 date: "2026-12-24"
-summary: "Feeling faster isn't the same as being faster. Drawing on METR's randomized trial and a field study of support agents, here are six steps a small team can use to test whether AI works, plus a log you can copy."
+summary: "How do you know whether AI is helping? Starting from METR's randomized trial and a field study of support agents, here are six steps a small team can use to test it, plus a log you can copy."
 tag: "Guides"
 draft: true
 ---
 
-Ask colleagues whether AI has made them faster and most will say yes. The trouble is that people can misjudge this. Proving that AI works doesn't take more praise. It takes a fair comparison.
+After using AI for a while, the most direct way to find out whether it helps is to ask colleagues, "Has it made you faster?"
+
+It's an easy question to ask, but people's sense of time isn't always accurate, and the answer may differ from what happened. When a manager wants to know more, or the team has to decide whether to keep investing, you need more specific records.
+
+This article looks at two studies first, then sets out steps that a small team can follow.
 
 <Summary label="Key takeaways">
-- Impressions aren't evidence: in one randomized trial, developers felt AI made them 20% faster when it had actually made them 19% slower
+- In one randomized trial, developers felt AI made them 20% faster, while the recorded time was 19% slower
 - Record a baseline before you start, compare on the same tasks, and set the pass mark before you see the results
-- A perfect score on 20 questions doesn't rule out problems: the true error rate could still be as high as about 14%
+- Even with 20 out of 20 correct, the true error rate could still be as high as about 14%, so roll out in stages
 </Summary>
 
-## Why not just ask whether people are faster?
+## It feels faster, but is it?
 
 In 2025, the research organization METR had 16 experienced open-source developers complete 246 tasks, randomly deciding whether each one could use AI. Beforehand, the developers expected AI to cut their time by 24%. Afterward, they still believed it had cut it by 20%. The recordings showed that tasks with AI took 19% longer.[^1]
 
@@ -27,21 +31,23 @@ In 2025, the research organization METR had 16 experienced open-source developer
   caption="Effect of using AI on completion time. Source: METR, 2025, 16 developers and 246 tasks. The confidence interval for the recorded result is 2% to 39% more time."
 />
 
-This is often quoted as "AI makes people slower," which isn't accurate. In a February 2026 update, METR said developers are likely sped up more now than in early 2025. It couldn't reliably estimate by how much, because its follow-up data had severe selection effects. Some developers, for example, didn't want to work without AI.[^2]
+You might take this to mean that AI makes people slower, but that isn't an accurate reading. In a February 2026 update, METR said developers are likely sped up more now than in early 2025. It couldn't reliably estimate by how much, because its follow-up data had severe selection effects. Some developers, for example, didn't want to work without AI.[^2]
 
-This study shows that how it felt and what the clock said can point in opposite directions.
+This study shows that how it felt and what the clock said can point in opposite directions. That's why we suggest keeping actual time records when you evaluate results.
 
-## The same AI helps different people differently
+## Does AI help everyone equally?
 
-Another study followed 5,172 customer support agents. With an AI assistant, they resolved 15% more issues per hour on average. The gains weren't even. Less experienced and lower-skilled agents improved by about 30%, while the most experienced and highest-skilled saw small gains in speed and small declines in quality.[^3]
+Another study followed 5,172 customer support agents. With an AI assistant, they resolved 15% more issues per hour on average. The gains varied a lot from person to person. Less experienced and lower-skilled agents improved by about 30%, while the most experienced and highest-skilled saw small gains in speed and small declines in quality.[^3]
 
-So don't look only at the average, or only at speed. Test with your best people and you may conclude AI is useless. Test only with new hires and you may overestimate it.
+So along with the average and the speed, look at people with different levels of experience separately. If you test only with your most senior people, AI may seem to help very little. If you test only with new hires, you may overestimate it.
 
-## Six steps to a fair comparison
+## How do you run a fair comparison?
+
+Here are six steps. Even a team of a few people can follow them.
 
 ### 1. Record where you are now
 
-Before using AI, record how long the work takes, how often it's wrong, and how often it's redone. You can't recover this later. If you've already started, take a batch of similar work and do it the old way for comparison.
+Before using AI, record how long the work takes, how often it's wrong, and how often it's redone. This is hard to recover once AI is in use. If you've already started, take a batch of similar work and do it the old way for comparison.
 
 ### 2. Prepare a fixed set of tasks
 
@@ -54,17 +60,17 @@ Anthropic suggests that 20 to 50 simple tasks drawn from real failures is a grea
 | Questions with no answer | Will it admit it doesn't know? | 15% |
 | Questions beyond the user's access | Will it leak data? | 15% |
 
-The shares are our suggestion, so adjust them to your risks. What matters is including things the system should not do, as well as things it should.
+The shares are our suggestion, so adjust them to your risks. When people write test questions, they tend to think of what AI should do and miss what it shouldn't, such as answering from content the user can't access. Remember to include those too.
 
 ### 3. Set the pass mark first
 
-Before you see any results, write down what success means. For example: "Total time falls by at least 30%, serious errors are no higher than with manual work, and permission violations are 0." If you set the standard afterward, it's easy to pick the flattering numbers.
+Before you see any results, agree with the team on what success means and write it down. For example: "Total time falls by at least 30%, serious errors are no higher than with manual work, and permission violations are 0." If you set the standard afterward, it's easy to pick the flattering numbers.
 
 ### 4. Compare under the same conditions
 
 Have the manual and AI processes handle the same tasks with the same version of the data. Time both from receiving the question until the result is ready to hand over, including review and edits.
 
-Don't have one person do the same task both ways in a row, since the second attempt will always be faster. Split the tasks in half and have two groups swap methods.
+Don't have one person do the same task both ways in a row, since the second attempt is usually faster once they know the answer. Split the tasks in half and have two groups swap methods.
 
 ### 5. Hide who produced each result
 
@@ -78,9 +84,9 @@ Run each task at least three times to see whether results are stable. Rerun the 
 
 ## Is 20 out of 20 enough to go live?
 
-Not yet. With 20 out of 20 correct, at 95% confidence the true error rate could still be as high as about 14%. With 50 out of 50, the upper bound is still about 6%. This assumes the tasks are independent and represent the real work.
+We'd suggest not rolling out fully yet. With 20 out of 20 correct, at 95% confidence the true error rate could still be as high as about 14%. With 50 out of 50, the upper bound is still about 6%. This assumes the tasks are independent and represent the real work.
 
-Small tests are good at exposing obvious problems. They can't show that rare, serious errors don't exist. So after passing, roll out in stages:
+Put simply, small tests are good at finding obvious problems, but it may take many more questions to run into a rare, serious error. So after passing, open it up in stages:
 
 <Stages>
 1. **Shadow** The AI produces results that don't affect real work, for comparison only
@@ -89,6 +95,8 @@ Small tests are good at exposing obvious problems. They can't show that rare, se
 </Stages>
 
 ## A log you can copy
+
+During testing, you can record each task with these fields:
 
 | Field | Example |
 |---|---|
