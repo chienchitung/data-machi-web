@@ -342,6 +342,23 @@ html[lang="en"] .hero h1 { font-family: 'Newsreader', Georgia, 'Times New Roman'
 .learning-section { padding: 110px 0 120px; background: var(--surface-soft); }
 .learning-intro { grid-template-columns: 1fr auto; }
 .text-link { align-self: end; color: var(--green-dark); font-size: 13px; font-weight: 700; }
+.learning-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.learning-card { position: relative; display: flex; flex-direction: column; min-height: 270px; padding: 24px; border: 1px solid #d8e4dd; border-radius: 17px; background: rgba(255,255,255,.86); transition: .22s ease; }
+.learning-card:hover { transform: translateY(-4px); border-color: #a9cdb8; background: #fff; box-shadow: 0 18px 38px rgba(20, 62, 41, .08); }
+.learning-card-top { display: flex; justify-content: space-between; margin-bottom: 20px; color: #809087; font-size: 8px; font-weight: 700; letter-spacing: .08em; }
+.learning-card-top b { color: #b7c2bc; font-size: 10px; }
+.learning-tag { align-self: flex-start; display: inline-flex; margin-bottom: 16px; padding: 6px 8px; border-radius: 7px; color: #0f7a3b; background: var(--mint); font-size: 7px; font-weight: 800; letter-spacing: .08em; }
+.learning-card h3 { margin: 0 0 12px; font-size: 22px; letter-spacing: -.035em; }
+.learning-card p { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.75; }
+.learning-card > a { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; border-top: 1px solid #e0e9e3; color: var(--green-dark); font-size: 13px; font-weight: 700; }
+.learning-card > a::after { content: ""; position: absolute; inset: 0; border-radius: 17px; }
+.route-arrow { flex-shrink: 0; stroke: var(--green-dark); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.route-arrow circle { fill: #fff; transition: fill .16s ease; }
+.route-arrow circle:first-of-type, .learning-card:is(:hover, :focus-within) .route-arrow circle { fill: var(--green-dark); }
+.learning-card:hover .route-arrow circle:nth-of-type(2) { transition-delay: 70ms; }
+.learning-card:hover .route-arrow circle:nth-of-type(3) { transition-delay: 140ms; }
+.learning-card:hover .route-arrow circle:nth-of-type(4) { transition-delay: 210ms; }
+.learning-card:hover .route-arrow circle:nth-of-type(5) { transition-delay: 280ms; }
 
 /* Homepage blog preview */
 .blog-preview-section { padding: 110px 0 118px; }
@@ -620,15 +637,6 @@ html[lang="en"] .hero h1 { font-family: 'Newsreader', Georgia, 'Times New Roman'
 
 .blog-preview h3, .blog-featured h2, .blog-list-item h2 { text-wrap: balance; }
 
-.learning-grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; margin-top: 48px; }
-.learning-item { display: flex; flex-direction: column; padding: 22px 0 44px; border-top: 1px solid var(--ink); }
-.learning-days { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.learning-ticks { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; margin: 14px 0 26px; }
-.learning-ticks i { height: 10px; background: #cfded5; }
-.learning-ticks .is-on { background: var(--green-dark); }
-.learning-item h3 { margin: 0 0 10px; font-size: 23px; letter-spacing: -.02em; }
-.learning-item p { margin: 0 0 22px; color: var(--muted); font-size: 15px; line-height: 1.75; }
-.learning-item .read-link { margin-top: auto; }
 
 .blog-preview { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; margin-top: 46px; }
 .blog-preview-lead .blog-cover { height: 300px; margin-bottom: 22px; }
@@ -655,7 +663,6 @@ html[lang="en"] .hero h1 { font-family: 'Newsreader', Georgia, 'Times New Roman'
   .blog-preview-lead .blog-cover { height: 220px; }
   .blog-preview-row { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; }
   .blog-preview-row:first-child { padding-top: 24px; border-top: 1px solid var(--line); }
-  .learning-item { padding-bottom: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { .read-arrow path { transition: none; } }
 
@@ -744,7 +751,7 @@ html[lang="en"] .hero h1 { font-family: 'Newsreader', Georgia, 'Times New Roman'
   .section-intro h2 { font-size: 32px; }
   .framework-copy h2 { font-size: 32px; max-width: none; }
   .value-grid, .learning-grid { grid-template-columns: 1fr; }
-  .value-card { min-height: 0; }
+  .value-card, .learning-card { min-height: 0; }
   .use-case-row { grid-template-columns: 1fr; gap: 14px; padding: 26px 0; }
   .use-case-index { display: none; }
   .use-case-row .source-tags { justify-content: flex-start; }
