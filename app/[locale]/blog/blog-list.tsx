@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { BlogCoverArt } from "./cover-art";
-import { ReadArrow } from "../../read-arrow";
 import { localeHref, type Locale } from "../../i18n";
 import type { BlogPost } from "../../../lib/blog";
 
@@ -58,7 +57,7 @@ export function BlogList({ posts, locale }: { posts: BlogPost[]; locale: Locale 
             </div>
             <h2>{featured.title}</h2>
             <p>{featured.summary}</p>
-            <span className="read-link">{t.readThis}<ReadArrow /></span>
+            <span className="read-link">{t.readThis}<span className="chevron-right" aria-hidden="true" /></span>
           </div>
         </a>
       )}
@@ -74,7 +73,7 @@ export function BlogList({ posts, locale }: { posts: BlogPost[]; locale: Locale 
               </div>
               <h2>{post.title}</h2>
               <p>{post.summary}</p>
-              <span className="read-link">{t.readThis}<ReadArrow /></span>
+              <span className="read-link">{t.readThis}<span className="chevron-right" aria-hidden="true" /></span>
             </a>
           ))}
         </div>

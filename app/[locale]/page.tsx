@@ -3,8 +3,6 @@ import { SiteFooter } from "../footer";
 import { FAQSection } from "../faq";
 import { getAllPosts } from "../../lib/blog";
 import { BlogCoverArt } from "./blog/cover-art";
-import { ReadArrow } from "../read-arrow";
-import { RouteArrow } from "../route-arrow";
 import { localeHref, asLocale } from "../i18n";
 
 const copy = {
@@ -370,7 +368,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <div className="learning-tag">{item.tag}</div>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
-                <a href={item.href}>{t.startFrom(item.days.slice(4, 6))}<RouteArrow /></a>
+                <a href={item.href}>{t.startFrom(item.days.slice(4, 6))}<span className="chevron-right" aria-hidden="true" /></a>
               </article>
             ))}
           </div>
@@ -393,7 +391,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <div className="blog-list-meta"><span>{latestPost.tag}</span><time dateTime={latestPost.date}>{latestPost.date}</time></div>
               <h3>{latestPost.title}</h3>
               <p>{latestPost.summary}</p>
-              <span className="read-link">{t.readThis}<ReadArrow /></span>
+              <span className="read-link">{t.readThis}<span className="chevron-right" aria-hidden="true" /></span>
             </a>
             <div className="blog-preview-more">
               {otherPosts.slice(0, 3).map((post) => (
