@@ -186,6 +186,20 @@ const copy = {
   },
 } as const;
 
+// Reloading the homepage starts at the top instead of the browser's remembered
+// position. Runs while the page is parsed, before the browser restores scroll;
+// shared /#section links and the back button keep working.
+const reloadToTop = `(function () {
+  var nav = performance.getEntriesByType("navigation")[0];
+  if (!nav || nav.type !== "reload") return;
+  history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+  window.scrollTo({ top: 0, behavior: "instant" });
+  window.addEventListener("load", function () {
+    setTimeout(function () { history.scrollRestoration = "auto"; }, 0);
+  });
+})();`;
+
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale = asLocale(rawLocale);
@@ -194,6 +208,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <main id="top">
+      <script dangerouslySetInnerHTML={{ __html: reloadToTop }} />
       <SiteHeader locale={locale} />
 
       <section className="hero">
