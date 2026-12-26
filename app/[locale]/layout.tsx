@@ -1,3 +1,5 @@
+import { RefreshStaleTab } from "../refresh-stale-tab";
+import { siteVersion } from "../../lib/version";
 import type { Metadata } from "next";
 import { CookieConsent } from "../cookie-consent";
 import { locales, defaultLocale, asLocale } from "../i18n";
@@ -83,6 +85,7 @@ export default async function RootLayout({
     <html lang={t.htmlLang}>
       <body>
         {children}
+        <RefreshStaleTab version={siteVersion} />
         <CookieConsent measurementId={GA_MEASUREMENT_ID} locale={locale} />
       </body>
     </html>

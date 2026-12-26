@@ -4,6 +4,8 @@ import { FAQSection } from "../faq";
 import { getAllPosts } from "../../lib/blog";
 import { BlogCoverArt } from "./blog/cover-art";
 import { localeHref, asLocale } from "../i18n";
+import heroChatZh from "../../assets/product-demo/hero-chat-zh.png";
+import heroChatEn from "../../assets/product-demo/hero-chat-en.png";
 
 const copy = {
   zh: {
@@ -255,7 +257,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <div className="window-body">
                 <img
                   className="product-demo-shot"
-                  src={`/product-demo/hero-chat-${locale}.png`}
+                  src={(locale === "zh" ? heroChatZh : heroChatEn).src}
                   alt={t.productDemoAlt}
                   width={1440}
                   height={816}
