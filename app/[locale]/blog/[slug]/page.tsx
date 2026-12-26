@@ -6,6 +6,7 @@ import { SiteHeader } from "../../../header";
 import { SiteFooter } from "../../../footer";
 import { getAllPosts, getPostBySlug, extractHeadings, estimateReadingMinutes, slugify } from "../../../../lib/blog";
 import { BlogToc } from "./toc";
+import { ToTopButton } from "./to-top";
 import { BlogShare } from "./share";
 import { BlogSidebarCTA } from "./sidebar-cta";
 import { TrendChart } from "../chart";
@@ -178,6 +179,7 @@ export default async function BlogPost({
         </div>
       </article>
 
+      <ToTopButton label={locale === "zh" ? "回到頂端" : "Back to top"} />
       <SiteFooter locale={locale} />
     </main>
   );

@@ -655,6 +655,13 @@ html[lang="en"] .hero h1 { font-family: 'Newsreader', Georgia, 'Times New Roman'
   .blog-preview-row:first-child { padding-top: 24px; border-top: 1px solid var(--line); }
 }
 
+.article-to-top { position: fixed; z-index: 900; right: max(16px, env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 6px 18px rgba(11, 31, 23, .1); cursor: pointer; visibility: hidden; opacity: 0; transition: opacity .2s ease, visibility .2s ease; }
+.article-to-top.is-visible { visibility: visible; opacity: 1; }
+.article-to-top span { width: 10px; height: 10px; margin-top: 5px; border-top: 1.5px solid #53635b; border-left: 1.5px solid #53635b; transform: rotate(45deg); }
+.article-to-top:hover { border-color: var(--green); }
+.article-to-top:hover span { border-color: var(--green-dark); }
+@media print { .article-to-top { display: none; } }
+
 /* Subscribe form */
 .subscribe-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin: 48px 0; padding: 32px; border: 1px solid #bcd5c6; border-radius: 18px; background: #fff; box-shadow: 0 20px 45px rgba(20, 62, 41, .07); }
 .subscribe-copy-row { display: flex; align-items: center; gap: 18px; }
