@@ -30,11 +30,16 @@ export function RefreshStaleTab({ version }: { version: string }) {
       }
     }
 
+    // Back/forward navigation can restore a page from memory, old version included.
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) check();
+    };
+
     document.addEventListener("visibilitychange", check);
-    window.addEventListener("pageshow", check);
+    window.addEventListener("pageshow", onPageShow);
     return () => {
       document.removeEventListener("visibilitychange", check);
-      window.removeEventListener("pageshow", check);
+      window.removeEventListener("pageshow", onPageShow);
     };
   }, [version]);
 
