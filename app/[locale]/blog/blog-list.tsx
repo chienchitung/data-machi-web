@@ -2,14 +2,15 @@
 
 import { useMemo, useState } from "react";
 import { BlogCoverArt } from "./cover-art";
+import { ReadArrow } from "../../read-arrow";
 import { localeHref, type Locale } from "../../i18n";
 import type { BlogPost } from "../../../lib/blog";
 
 const ALL = "__all__";
 
 const copy = {
-  zh: { all: "所有文章", readThis: "閱讀這一篇 →", tabsLabel: "文章分類" },
-  en: { all: "All articles", readThis: "Read this article →", tabsLabel: "Article categories" },
+  zh: { all: "所有文章", readThis: "閱讀全文", tabsLabel: "文章分類" },
+  en: { all: "All articles", readThis: "Read the article", tabsLabel: "Article categories" },
 } as const;
 
 export function BlogList({ posts, locale }: { posts: BlogPost[]; locale: Locale }) {
@@ -48,18 +49,16 @@ export function BlogList({ posts, locale }: { posts: BlogPost[]; locale: Locale 
       )}
 
       {featured && (
-        <a className="blog-featured" href={localeHref(locale, `/blog/${featured.slug}`)}>
-          <div className="blog-featured-visual" aria-hidden="true">
-            <BlogCoverArt />
-          </div>
+        <a className="blog-featured read-link-host" href={localeHref(locale, `/blog/${featured.slug}`)}>
+          <BlogCoverArt slug={featured.slug} />
           <div className="blog-featured-content">
             <div className="blog-list-meta">
-              <span className="learning-tag">{featured.tag}</span>
+              <span>{featured.tag}</span>
               <time dateTime={featured.date}>{featured.date}</time>
             </div>
             <h2>{featured.title}</h2>
             <p>{featured.summary}</p>
-            <span className="blog-list-read">{t.readThis}</span>
+            <span className="read-link">{t.readThis}<ReadArrow /></span>
           </div>
         </a>
       )}
@@ -67,14 +66,15 @@ export function BlogList({ posts, locale }: { posts: BlogPost[]; locale: Locale 
       {rest.length > 0 && (
         <div className="blog-grid">
           {rest.map((post) => (
-            <a className="blog-list-item" href={localeHref(locale, `/blog/${post.slug}`)} key={post.slug}>
+            <a className="blog-list-item read-link-host" href={localeHref(locale, `/blog/${post.slug}`)} key={post.slug}>
+              <BlogCoverArt slug={post.slug} />
               <div className="blog-list-meta">
-                <span className="learning-tag">{post.tag}</span>
+                <span>{post.tag}</span>
                 <time dateTime={post.date}>{post.date}</time>
               </div>
               <h2>{post.title}</h2>
               <p>{post.summary}</p>
-              <span className="blog-list-read">{t.readThis}</span>
+              <span className="read-link">{t.readThis}<ReadArrow /></span>
             </a>
           ))}
         </div>

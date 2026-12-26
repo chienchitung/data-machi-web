@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import fs from "fs";
 import path from "path";
 import { getAllPosts, getPostBySlug } from "../../../../lib/blog";
-import { BLOG_COVER_ART_SVG } from "../cover-art";
+import { coverSvg } from "../cover-art";
 import { BRAND_MARK_SVG } from "../../../logo";
 import { locales, asLocale } from "../../../i18n";
 
@@ -22,16 +22,13 @@ const regular = fs.readFileSync(path.join(fontsDir, "NotoSansTC-Regular.ttf"));
 const semibold = fs.readFileSync(path.join(fontsDir, "NotoSansTC-SemiBold.ttf"));
 const bold = fs.readFileSync(path.join(fontsDir, "NotoSansTC-Bold.ttf"));
 
-const coverArtDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(
-  BLOG_COVER_ART_SVG.replace('width="150" height="150"', 'width="340" height="340"')
-)}`;
-
 const brandMarkDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(BRAND_MARK_SVG)}`;
 
 export default async function Image({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale: rawLocale, slug } = await params;
   const locale = asLocale(rawLocale);
   const post = getPostBySlug(locale, slug);
+  const coverArtDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(coverSvg(slug))}`;
 
   return new ImageResponse(
     (
@@ -44,7 +41,8 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
           transform: "scale(2)",
           transformOrigin: "top left",
           padding: "64px",
-          background: "linear-gradient(135deg, #f7fbf8 0%, #eafbf0 100%)",
+          justifyContent: "space-between",
+          background: "#f7f9f8",
           fontFamily: "Noto Sans TC",
         }}
       >
@@ -53,7 +51,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            width: "680px",
+            width: "640px",
           }}
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
@@ -115,25 +113,16 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
         <div
           style={{
             display: "flex",
-            position: "relative",
             width: "392px",
             height: "100%",
             alignItems: "center",
             justifyContent: "center",
+            borderRadius: 8,
+            background: "#dcefe3",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              position: "absolute",
-              width: 380,
-              height: 380,
-              borderRadius: "50%",
-              background: "radial-gradient(circle, rgba(34,197,94,0.14) 0%, rgba(34,197,94,0) 72%)",
-            }}
-          />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={coverArtDataUri} width={340} height={340} alt="" />
+          <img src={coverArtDataUri} width={376} height={282} alt="" />
         </div>
       </div>
       </div>

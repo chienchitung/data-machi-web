@@ -3,6 +3,7 @@ import { SiteFooter } from "../footer";
 import { FAQSection } from "../faq";
 import { getAllPosts } from "../../lib/blog";
 import { BlogCoverArt } from "./blog/cover-art";
+import { ReadArrow } from "../read-arrow";
 import { localeHref, asLocale } from "../i18n";
 
 const copy = {
@@ -74,20 +75,19 @@ const copy = {
     learningTitle: "30 天，建立一張完整的企業 AI 知識地圖",
     viewAllArticles: "查看所有文章",
     learningPaths: [
-      { number: "01", days: "DAY 01–05", title: "AI 與工作", description: "先釐清企業真正需要的不是聊天機器人，而是能完成知識工作的系統。", tag: "FOUNDATION", href: "https://www.data-machi.com/docs/30-days/day-01-enterprise-ai-is-not-chatbot" },
-      { number: "02", days: "DAY 06–10", title: "企業知識檢索", description: "從文件解析、RAG 到混合搜尋，建立可追溯的企業知識層。", tag: "KNOWLEDGE", href: "https://www.data-machi.com/docs/30-days/day-06-what-is-rag" },
-      { number: "03", days: "DAY 11–15", title: "工具整合", description: "串接 Google Sheets、Confluence、Trello 與日常企業系統。", tag: "TOOLS", href: "https://www.data-machi.com/docs/30-days/day-11-rag-vs-tool-use" },
-      { number: "04", days: "DAY 16–20", title: "Agent 決策", description: "理解 ReAct、Coordinator、記憶、釐清與驗證如何一起運作。", tag: "AGENT", href: "https://www.data-machi.com/docs/30-days/day-16-when-tools-become-agent" },
-      { number: "05", days: "DAY 21–25", title: "可控工作流", description: "用 LangGraph、狀態與人工審核，把黑箱決策變成透明流程。", tag: "WORKFLOW", href: "https://www.data-machi.com/docs/30-days/day-21-why-agentexecutor-is-not-enough" },
-      { number: "06", days: "DAY 26–30", title: "企業級產品", description: "補上可靠性、Agent UX、安全、測試與部署的最後一哩路。", tag: "PRODUCT", href: "https://www.data-machi.com/docs/30-days/day-26-timeout-retry-fallback" },
+      { from: "01", to: "05", title: "AI 與工作", description: "先釐清企業想讓 AI 完成哪些知識工作，再決定要做什麼樣的系統。", href: "https://www.data-machi.com/docs/30-days/day-01-enterprise-ai-is-not-chatbot" },
+      { from: "06", to: "10", title: "企業知識檢索", description: "從文件解析、RAG 到混合搜尋，建立可追溯的企業知識層。", href: "https://www.data-machi.com/docs/30-days/day-06-what-is-rag" },
+      { from: "11", to: "15", title: "工具整合", description: "串接 Google Sheets、Confluence、Trello 與日常企業系統。", href: "https://www.data-machi.com/docs/30-days/day-11-rag-vs-tool-use" },
+      { from: "16", to: "20", title: "Agent 決策", description: "理解 ReAct、Coordinator、記憶、釐清與驗證如何一起運作。", href: "https://www.data-machi.com/docs/30-days/day-16-when-tools-become-agent" },
+      { from: "21", to: "25", title: "可控工作流", description: "用 LangGraph、狀態與人工審核，把黑箱決策變成透明流程。", href: "https://www.data-machi.com/docs/30-days/day-21-why-agentexecutor-is-not-enough" },
+      { from: "26", to: "30", title: "企業級產品", description: "補上可靠性、Agent UX、安全、測試與部署的最後一哩路。", href: "https://www.data-machi.com/docs/30-days/day-26-timeout-retry-fallback" },
     ],
-    readThis: "閱讀這一篇 →",
-    readThisLabel: "閱讀這一篇",
-    readAria: (title: string) => `閱讀${title}`,
+    startFrom: (day: string) => `從 Day ${day} 開始`,
+    readThis: "閱讀全文",
 
     blogKicker: "FROM THE BLOG",
     blogTitle: "產業觀察、方法指南與案例拆解",
-    blogIntro: "我們怎麼看待企業 AI 市場、平台選擇與實際踩過的坑，寫在部落格裡。",
+    blogIntro: "整理企業導入 AI 時常遇到的問題，搭配國內外的研究和案例。",
 
     finalKicker: "START BUILDING",
     finalTitleLine1: "從第一天開始，",
@@ -164,20 +164,19 @@ const copy = {
     learningTitle: "30 days to a complete enterprise AI knowledge map",
     viewAllArticles: "View all articles",
     learningPaths: [
-      { number: "01", days: "DAY 01–05", title: "AI and Work", description: "First clarify that what enterprises actually need isn't a chatbot — it's a system that can complete knowledge work.", tag: "FOUNDATION", href: "https://www.data-machi.com/docs/30-days/day-01-enterprise-ai-is-not-chatbot" },
-      { number: "02", days: "DAY 06–10", title: "Enterprise Knowledge Retrieval", description: "From document parsing and RAG to hybrid search — build a traceable enterprise knowledge layer.", tag: "KNOWLEDGE", href: "https://www.data-machi.com/docs/30-days/day-06-what-is-rag" },
-      { number: "03", days: "DAY 11–15", title: "Tool Integration", description: "Connect Google Sheets, Confluence, Trello, and everyday enterprise systems.", tag: "TOOLS", href: "https://www.data-machi.com/docs/30-days/day-11-rag-vs-tool-use" },
-      { number: "04", days: "DAY 16–20", title: "Agent Decision-Making", description: "Understand how ReAct, coordinators, memory, clarification, and verification work together.", tag: "AGENT", href: "https://www.data-machi.com/docs/30-days/day-16-when-tools-become-agent" },
-      { number: "05", days: "DAY 21–25", title: "Controllable Workflows", description: "Use LangGraph, state, and human review to turn black-box decisions into a transparent process.", tag: "WORKFLOW", href: "https://www.data-machi.com/docs/30-days/day-21-why-agentexecutor-is-not-enough" },
-      { number: "06", days: "DAY 26–30", title: "Enterprise-Grade Product", description: "Fill in the last mile: reliability, Agent UX, security, testing, and deployment.", tag: "PRODUCT", href: "https://www.data-machi.com/docs/30-days/day-26-timeout-retry-fallback" },
+      { from: "01", to: "05", title: "AI and Work", description: "Work out which knowledge work you want AI to complete, then decide what kind of system to build.", href: "https://www.data-machi.com/docs/30-days/day-01-enterprise-ai-is-not-chatbot" },
+      { from: "06", to: "10", title: "Enterprise Knowledge Retrieval", description: "From document parsing and RAG to hybrid search — build a traceable enterprise knowledge layer.", href: "https://www.data-machi.com/docs/30-days/day-06-what-is-rag" },
+      { from: "11", to: "15", title: "Tool Integration", description: "Connect Google Sheets, Confluence, Trello, and everyday enterprise systems.", href: "https://www.data-machi.com/docs/30-days/day-11-rag-vs-tool-use" },
+      { from: "16", to: "20", title: "Agent Decision-Making", description: "Understand how ReAct, coordinators, memory, clarification, and verification work together.", href: "https://www.data-machi.com/docs/30-days/day-16-when-tools-become-agent" },
+      { from: "21", to: "25", title: "Controllable Workflows", description: "Use LangGraph, state, and human review to turn black-box decisions into a transparent process.", href: "https://www.data-machi.com/docs/30-days/day-21-why-agentexecutor-is-not-enough" },
+      { from: "26", to: "30", title: "Enterprise-Grade Product", description: "Fill in the last mile: reliability, Agent UX, security, testing, and deployment.", href: "https://www.data-machi.com/docs/30-days/day-26-timeout-retry-fallback" },
     ],
-    readThis: "Read this article →",
-    readThisLabel: "Read this article",
-    readAria: (title: string) => `Read ${title}`,
+    startFrom: (day: string) => `Start at Day ${day}`,
+    readThis: "Read the article",
 
     blogKicker: "FROM THE BLOG",
     blogTitle: "Industry Notes, Guides, and Case Breakdowns",
-    blogIntro: "How we see the enterprise AI market, platform choices, and the pitfalls we've actually run into — written up on the blog.",
+    blogIntro: "Common questions companies face when adopting AI, with research and cases from Taiwan and abroad.",
 
     finalKicker: "START BUILDING",
     finalTitleLine1: "Start from day one,",
@@ -192,7 +191,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const { locale: rawLocale } = await params;
   const locale = asLocale(rawLocale);
   const t = copy[locale];
-  const [latestPost] = getAllPosts(locale);
+  const [latestPost, ...otherPosts] = getAllPosts(locale);
 
   return (
     <main id="top">
@@ -365,13 +364,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
           <div className="learning-grid">
             {t.learningPaths.map((item) => (
-              <article className="learning-card" key={item.number}>
-                <div className="learning-card-top"><span>{item.days}</span><b>{item.number}</b></div>
-                <div className="learning-tag">{item.tag}</div>
+              <a className="learning-item read-link-host" href={item.href} key={item.from}>
+                <span className="learning-days">Day {item.from}–{item.to}</span>
+                <span className="learning-ticks" aria-hidden="true">
+                  {Array.from({ length: 30 }, (_, i) => (
+                    <i key={i} className={i + 1 >= Number(item.from) && i + 1 <= Number(item.to) ? "is-on" : undefined} />
+                  ))}
+                </span>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
-                <a href={item.href} aria-label={t.readAria(item.title)}>{t.readThisLabel} <span>→</span></a>
-              </article>
+                <span className="read-link">{t.startFrom(item.from)}<ReadArrow /></span>
+              </a>
             ))}
           </div>
         </div>
@@ -387,20 +390,26 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <p>{t.blogIntro}</p>
           </div>
 
-          <a className="blog-featured" href={localeHref(locale, `/blog/${latestPost.slug}`)}>
-            <div className="blog-featured-visual" aria-hidden="true">
-              <BlogCoverArt />
-            </div>
-            <div className="blog-featured-content">
-              <div className="blog-list-meta">
-                <span className="learning-tag">{latestPost.tag}</span>
-                <time dateTime={latestPost.date}>{latestPost.date}</time>
-              </div>
+          <div className="blog-preview">
+            <a className="blog-preview-lead read-link-host" href={localeHref(locale, `/blog/${latestPost.slug}`)}>
+              <BlogCoverArt slug={latestPost.slug} />
+              <div className="blog-list-meta"><span>{latestPost.tag}</span><time dateTime={latestPost.date}>{latestPost.date}</time></div>
               <h3>{latestPost.title}</h3>
               <p>{latestPost.summary}</p>
-              <span className="blog-list-read">{t.readThis}</span>
+              <span className="read-link">{t.readThis}<ReadArrow /></span>
+            </a>
+            <div className="blog-preview-more">
+              {otherPosts.slice(0, 3).map((post) => (
+                <a className="blog-preview-row" href={localeHref(locale, `/blog/${post.slug}`)} key={post.slug}>
+                  <BlogCoverArt slug={post.slug} />
+                  <div>
+                    <div className="blog-list-meta"><span>{post.tag}</span><time dateTime={post.date}>{post.date}</time></div>
+                    <h3>{post.title}</h3>
+                  </div>
+                </a>
+              ))}
             </div>
-          </a>
+          </div>
 
           <a className="text-link blog-preview-link" href={localeHref(locale, "/blog")}>{t.viewAllArticles}</a>
         </section>
